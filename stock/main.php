@@ -102,33 +102,188 @@ include("./include/header.php");
 		?>
 		<div class="ui-block-a">
 			<div class="jqm-block-content">
-				<h3> 피터 린치 (이기는 투자) <a href="#popupCloseRight4" data-rel="popup"
+				<h3>건강 · 어르신 필수 앱 <a href="#popupEyeHealth" data-rel="popup"
 						class="ui-btn ui-corner-all ui-shadow ui-btn-inline">!</a></h3>
 
-				<div data-role="popup" id="popupCloseRight4" class="ui-content" style="max-width:380px">
+				<div data-role="popup" id="popupEyeHealth" class="ui-content" style="max-width:380px">
 					<a href="#" data-rel="back"
 						class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
 					<p>
-					<h3>※ 피터 린치 (이기는 투자) ※</h3> <br>
-					- 주당 순 자산 170억 이상<br>
-					- 상장 주식수 1500 만개 이상<br>
-					- 배당수익률 0% 이상 종목<br>
-					- PER/EPS(주당순이익) 증가율 〈 1<br>
-					- PER/배당수익률 〈 4<br>
-					- EPS 증가율 〈 50%<br>
-					- 금용 보험 업종 제외 <br>
-					- ROE 높은 순 ROA 높은 순 정렬 100 위 <br>
+					<h3>※ 추천 건강·생활 필수 앱 ※</h3> <br>
+					<b>1. 노안방지 - 눈건강 3분</b><br>
+					- 가보르 패치 훈련으로 침침한 눈 초점 조절력 관리<br>
+					- 란돌트 고리 시력 자가측정 &amp; 20-20-20 휴식 루틴<br><br>
+					<b>2. 노인필수 - 어르신필수 돋보기 큰글씨 전화</b><br>
+					- 큰 글씨 홈 화면, 카메라 돋보기·손전등<br>
+					- 가족 원터치 전화, 119 긴급 호출, 보이스피싱 예방 안내
+					</p>
 				</div>
 
-				<p><a href="/stock/winList.php" data-ajax="false" class="ui-link">전 종목</a></p>
-				<p><a href="/stock/winList.php?type=1" data-ajax="false" class="ui-link"><span
-							style="color:red">코스피</span> (PBR↓,GP/A↑)</a></p>
-				<p><a href="/stock/winList.php?type=2" data-ajax="false" class="ui-link"><span
-							style="color:blue">코스닥</span> (PBR↓,GP/A↑)</a></p>
-				<p><a href="https://now24.tistory.com/111" target="_blank" rel="noopener" data-ajax="false"
-						class="ui-link"><img src="/school/img/new.png" width="35" height="25"> 피터린치 이기는투자 3년 실전 누적 성과
-						분석</a></p>
+				<div id="promoAppSlider" style="position:relative;overflow:hidden;border-radius:12px;margin:6px 0 8px;">
+					<div id="promoAppTrack" style="display:flex;transition:transform 0.45s cubic-bezier(0.22,1,0.36,1);will-change:transform;">
 
+						<!-- 슬라이드 1: 노안방지 - 눈건강 3분 -->
+						<div style="min-width:100%;box-sizing:border-box;background:linear-gradient(135deg,#f0fdfa 0%,#ccfbf1 100%);border:1px solid #5eead4;border-radius:12px;padding:15px;box-shadow:0 2px 8px rgba(13,148,136,0.08);">
+							<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+								<span
+									style="display:inline-block;background:#0f766e;color:#ffffff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;">
+									하루 3분 · 눈·뇌 훈련
+								</span>
+								<span style="font-size:11px;font-weight:700;color:#0f766e;">무료 · 노안방지</span>
+							</div>
+
+							<div style="font-size:17px;font-weight:800;color:#134e4a;line-height:1.35;margin-bottom:12px;">
+								침침한 눈, <span style="color:#0d9488;text-decoration:underline;text-underline-offset:3px;">초점이 맞춰집니다!</span><br>
+								눈 훈련 + 뇌 운동으로 노안 예방
+							</div>
+
+							<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;text-align:center;">
+								<div style="background:rgba(255,255,255,0.9);border:1px solid #99f6e4;border-radius:8px;padding:8px 4px;">
+									<div style="font-size:16px;margin-bottom:2px;">🎯</div>
+									<div style="font-size:11.5px;font-weight:800;color:#0f766e;">초점 훈련</div>
+									<div style="font-size:10.5px;color:#475569;">가보르 자극</div>
+								</div>
+								<div style="background:rgba(255,255,255,0.9);border:1px solid #99f6e4;border-radius:8px;padding:8px 4px;">
+									<div style="font-size:16px;margin-bottom:2px;">🧠</div>
+									<div style="font-size:11.5px;font-weight:800;color:#0f766e;">뇌 운동</div>
+									<div style="font-size:10.5px;color:#475569;">시각피질 케어</div>
+								</div>
+								<div style="background:rgba(255,255,255,0.9);border:1px solid #99f6e4;border-radius:8px;padding:8px 4px;">
+									<div style="font-size:16px;margin-bottom:2px;">⏱️</div>
+									<div style="font-size:11.5px;font-weight:800;color:#0f766e;">하루 3분</div>
+									<div style="font-size:10.5px;color:#475569;">바로 시작</div>
+								</div>
+							</div>
+
+							<a href="https://play.google.com/store/apps/details?id=kr.pe.cronya.twa&hl=ko"
+								target="_blank" rel="noopener noreferrer" data-ajax="false"
+								class="ui-btn ui-corner-all ui-shadow"
+								style="margin:0;background:linear-gradient(90deg,#0f766e,#0d9488);color:#ffffff !important;text-shadow:none;border:none;font-size:13.5px;font-weight:700;padding:10px 14px;border-radius:8px;">
+								👁️ 지금 3분 눈 훈련 시작하기 (Google Play)
+							</a>
+						</div>
+
+						<!-- 슬라이드 2: 노인필수 - 어르신필수 돋보기 큰글씨 전화 -->
+						<div style="min-width:100%;box-sizing:border-box;background:linear-gradient(135deg,#fffbeb 0%,#fde68a 100%);border:1px solid #f59e0b;border-radius:12px;padding:15px;box-shadow:0 2px 8px rgba(217,119,6,0.08);">
+							<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+								<span
+									style="display:inline-block;background:#b45309;color:#ffffff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;">
+									부모님·어르신 필수앱
+								</span>
+								<span style="font-size:11px;font-weight:700;color:#b45309;">큰글씨 · 간편사용</span>
+							</div>
+
+							<div style="font-size:17px;font-weight:800;color:#78350f;line-height:1.35;margin-bottom:12px;">
+								부모님 스마트폰, <span style="color:#b45309;text-decoration:underline;text-underline-offset:3px;">딱 이것만 있으면 끝!</span><br>
+								돋보기·큰글씨·원터치 전화 한 번에
+							</div>
+
+							<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;text-align:center;">
+								<div style="background:rgba(255,255,255,0.92);border:1px solid #fcd34d;border-radius:8px;padding:8px 4px;">
+									<div style="font-size:16px;margin-bottom:2px;">🔍</div>
+									<div style="font-size:11.5px;font-weight:800;color:#b45309;">큰 돋보기</div>
+									<div style="font-size:10.5px;color:#475569;">약봉투·글씨 확대</div>
+								</div>
+								<div style="background:rgba(255,255,255,0.92);border:1px solid #fcd34d;border-radius:8px;padding:8px 4px;">
+									<div style="font-size:16px;margin-bottom:2px;">📞</div>
+									<div style="font-size:11.5px;font-weight:800;color:#b45309;">원터치 전화</div>
+									<div style="font-size:10.5px;color:#475569;">가족·119 바로연결</div>
+								</div>
+								<div style="background:rgba(255,255,255,0.92);border:1px solid #fcd34d;border-radius:8px;padding:8px 4px;">
+									<div style="font-size:16px;margin-bottom:2px;">🛡️</div>
+									<div style="font-size:11.5px;font-weight:800;color:#b45309;">안심 예방</div>
+									<div style="font-size:10.5px;color:#475569;">보이스피싱 차단</div>
+								</div>
+							</div>
+
+							<a href="https://play.google.com/store/search?q=%EB%85%B8%EC%9D%B8%ED%95%84%EC%88%98&c=apps&hl=ko"
+								target="_blank" rel="noopener noreferrer" data-ajax="false"
+								class="ui-btn ui-corner-all ui-shadow"
+								style="margin:0;background:linear-gradient(90deg,#d97706,#b45309);color:#ffffff !important;text-shadow:none;border:none;font-size:13.5px;font-weight:700;padding:10px 14px;border-radius:8px;">
+								📱 부모님 폰에 무료 설치하기 (Google Play)
+							</a>
+						</div>
+
+					</div>
+
+					<!-- 슬라이드 컨트롤 (이전 / 인디케이터 / 다음) -->
+					<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;">
+						<button type="button" id="promoPrevBtn" data-role="none" aria-label="이전 앱 보기"
+							style="background:#ffffff;border:1px solid #cbd5e1;border-radius:999px;width:26px;height:26px;line-height:22px;font-size:14px;font-weight:700;color:#334155;cursor:pointer;padding:0;">‹</button>
+						<div id="promoDots" style="display:flex;align-items:center;gap:6px;">
+							<button type="button" data-role="none" data-slide="0" aria-label="노안방지 앱 보기"
+								style="width:18px;height:7px;border-radius:999px;border:none;background:#0f766e;cursor:pointer;padding:0;transition:all 0.25s;"></button>
+							<button type="button" data-role="none" data-slide="1" aria-label="어르신 필수 앱 보기"
+								style="width:7px;height:7px;border-radius:999px;border:none;background:#cbd5e1;cursor:pointer;padding:0;transition:all 0.25s;"></button>
+						</div>
+						<button type="button" id="promoNextBtn" data-role="none" aria-label="다음 앱 보기"
+							style="background:#ffffff;border:1px solid #cbd5e1;border-radius:999px;width:26px;height:26px;line-height:22px;font-size:14px;font-weight:700;color:#334155;cursor:pointer;padding:0;">›</button>
+					</div>
+				</div>
+
+				<script>
+				(function () {
+					var slider = document.getElementById('promoAppSlider');
+					var track = document.getElementById('promoAppTrack');
+					var prevBtn = document.getElementById('promoPrevBtn');
+					var nextBtn = document.getElementById('promoNextBtn');
+					var dots = document.querySelectorAll('#promoDots button');
+					if (!slider || !track || !dots.length) return;
+
+					var total = dots.length;
+					var current = 0;
+					var timer = null;
+					var touchStartX = 0;
+
+					function render(idx) {
+						current = (idx + total) % total;
+						track.style.transform = 'translateX(-' + (current * 100) + '%)';
+						for (var i = 0; i < dots.length; i++) {
+							var active = (i === current);
+							dots[i].style.width = active ? '18px' : '7px';
+							dots[i].style.background = active ? (current === 0 ? '#0f766e' : '#b45309') : '#cbd5e1';
+						}
+					}
+
+					function startAuto() {
+						stopAuto();
+						timer = setInterval(function () { render(current + 1); }, 4500);
+					}
+
+					function stopAuto() {
+						if (timer) {
+							clearInterval(timer);
+							timer = null;
+						}
+					}
+
+					prevBtn.addEventListener('click', function () { render(current - 1); startAuto(); });
+					nextBtn.addEventListener('click', function () { render(current + 1); startAuto(); });
+					for (var i = 0; i < dots.length; i++) {
+						dots[i].addEventListener('click', function () {
+							render(parseInt(this.getAttribute('data-slide'), 10));
+							startAuto();
+						});
+					}
+
+					slider.addEventListener('mouseenter', stopAuto);
+					slider.addEventListener('mouseleave', startAuto);
+					slider.addEventListener('touchstart', function (e) {
+						stopAuto();
+						touchStartX = e.changedTouches[0].screenX;
+					}, { passive: true });
+					slider.addEventListener('touchend', function (e) {
+						var diff = e.changedTouches[0].screenX - touchStartX;
+						if (Math.abs(diff) > 40) {
+							render(diff < 0 ? current + 1 : current - 1);
+						}
+						startAuto();
+					}, { passive: true });
+
+					render(0);
+					startAuto();
+				})();
+				</script>
 			</div>
 		</div>
 
@@ -166,6 +321,38 @@ include("./include/header.php");
 
 		<div class="ui-block-a">
 			<div class="jqm-block-content">
+				<h3> 피터 린치 (이기는 투자) <a href="#popupCloseRight4" data-rel="popup"
+						class="ui-btn ui-corner-all ui-shadow ui-btn-inline">!</a></h3>
+
+				<div data-role="popup" id="popupCloseRight4" class="ui-content" style="max-width:380px">
+					<a href="#" data-rel="back"
+						class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
+					<p>
+					<h3>※ 피터 린치 (이기는 투자) ※</h3> <br>
+					- 주당 순 자산 170억 이상<br>
+					- 상장 주식수 1500 만개 이상<br>
+					- 배당수익률 0% 이상 종목<br>
+					- PER/EPS(주당순이익) 증가율 〈 1<br>
+					- PER/배당수익률 〈 4<br>
+					- EPS 증가율 〈 50%<br>
+					- 금용 보험 업종 제외 <br>
+					- ROE 높은 순 ROA 높은 순 정렬 100 위 <br>
+				</div>
+
+				<p><a href="/stock/winList.php" data-ajax="false" class="ui-link">전 종목</a></p>
+				<p><a href="/stock/winList.php?type=1" data-ajax="false" class="ui-link"><span
+							style="color:red">코스피</span> (PBR↓,GP/A↑)</a></p>
+				<p><a href="/stock/winList.php?type=2" data-ajax="false" class="ui-link"><span
+							style="color:blue">코스닥</span> (PBR↓,GP/A↑)</a></p>
+				<p><a href="https://now24.tistory.com/111" target="_blank" rel="noopener" data-ajax="false"
+						class="ui-link"><img src="/school/img/new.png" width="35" height="25"> 피터린치 이기는투자 3년 실전 누적 성과
+						분석</a></p>
+
+			</div>
+		</div>
+
+		<div class="ui-block-b">
+			<div class="jqm-block-content">
 				<h3>종목발굴 투자 <a href="#popupCloseRight2" data-rel="popup"
 						class="ui-btn ui-corner-all ui-shadow ui-btn-inline">!</a></h3>
 
@@ -192,6 +379,7 @@ include("./include/header.php");
 			</div>
 		</div>
 
+		<?php if (false): // 기존 비트코인(가상자산) 영역 비활성화 ?>
 		<div class="ui-block-b">
 			<div class="jqm-block-content">
 				<h3>비트코인(가상자산)</h3>
@@ -248,6 +436,7 @@ include("./include/header.php");
 				?>
 			</div>
 		</div>
+		<?php endif; ?>
 
 	</div>
 
