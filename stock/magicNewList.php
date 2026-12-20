@@ -3,7 +3,14 @@ header('Content-Type: text/html;charset=utf-8'); //header()
  //https://ppss.kr/archives/182133
  
 $market_gubun_type = rawurldecode($_REQUEST['type'] ?? '' ?? ''); 
+ob_start();
 include("/hosting/windmoter/html/stock/include/header.php");
+$ftHeader = ob_get_clean();
+// 리스트 페이지에서만: 혼합콘텐츠(http://) 폰트 주소를 https로 바꾸고, 핀테크 리스트 CSS를 head에 넣고, body에 스코프 클래스를 붙인다. (header.php 파일 자체는 수정하지 않음)
+$ftHeader = str_replace('http://fonts.googleapis.com', 'https://fonts.googleapis.com', $ftHeader);
+$ftHeader = str_replace('</head>', '<link rel="stylesheet" href="/stock/css/fintech_list.css?v=20261221" />' . "\n" . '</head>', $ftHeader);
+$ftHeader = str_replace('<body>', '<body class="ft-list-page">', $ftHeader);
+echo $ftHeader;
 if($market_gubun_type ==1 ){
 	$market_gubun_nm = "<b style='color:red'>코스피</B>";
   $marketQueryPu = 	" and market_gubun = 'STK' ";
@@ -84,7 +91,7 @@ if($is_Insert){
 }
 
 ?>   
-<?php  
+<?php 
     function GenerateString($length)  
     {  
         $characters  = "0123456789";  
@@ -106,12 +113,12 @@ if($is_Insert){
 //상세
 function stockDitalMove(isNo , isNm) { 
 
-	location.href="<? echo $hostUrl ?>/stock/stockDetail.php?isNo="+isNo+"&isNm="+isNm;
+	location.href="<?php echo $hostUrl ?>/stock/stockDetail.php?isNo="+isNo+"&isNm="+isNm;
 }
 //결과이동
 function stockResultMove(nowDate) { 
 
-	location.href="<? echo $hostUrl ?>/stock/resultStock/magicNewResult.php?nowDate="+nowDate;
+	location.href="<?php echo $hostUrl ?>/stock/resultStock/magicNewResult.php?nowDate="+nowDate;
 }  
 
 
@@ -153,110 +160,142 @@ function s2ab(s) {
   for (var i=0; i<s.length; i++) view[i] = s.charCodeAt(i) & 0xFF; //convert to octet
   return buf;
 }
+
+// 종목명 검색 필터 (JQM listview 대신 카드 목록을 직접 필터링)
+document.addEventListener('DOMContentLoaded', function(){
+	var input = document.getElementById('ftSearch');
+	var list = document.getElementById('ftList');
+	if(!input || !list) return;
+	var clearBtn = document.getElementById('ftSearchClear');
+	var empty = document.getElementById('ftEmpty');
+	var cards = Array.prototype.slice.call(list.querySelectorAll('.ft-card'));
+	var ads = [];
+	for(var i=0; i<list.children.length; i++){
+		var ch = list.children[i];
+		if(ch.tagName === 'DIV' && ch.getAttribute('align')) ads.push(ch);
+	}
+	function applyFilter(){
+		var q = (input.value || '').trim().toLowerCase();
+		var shown = 0;
+		for(var j=0; j<cards.length; j++){
+			var nm = (cards[j].getAttribute('data-name') || '').toLowerCase();
+			var hit = !q || nm.indexOf(q) !== -1;
+			cards[j].style.display = hit ? '' : 'none';
+			if(hit) shown++;
+		}
+		for(var k=0; k<ads.length; k++){ ads[k].style.display = q ? 'none' : ''; }
+		if(clearBtn) clearBtn.hidden = !q;
+		if(empty) empty.style.display = (q && shown === 0) ? '' : 'none';
+	}
+	input.addEventListener('input', applyFilter);
+	if(clearBtn) clearBtn.addEventListener('click', function(){ input.value=''; applyFilter(); input.focus(); });
+	applyFilter();
+});
 </script>  
 
 <!-- content -->
-<div role="main" class="ui-content jqm-content">
-                 <h3><b style='color:red'>신</B> 마법공식 <?echo $market_gubun_nm  ?> Top 100 <a href="#popupCloseRight" data-rel="popup" class="ui-btn ui-corner-all ui-shadow ui-btn-inline">!</a>
-                </h3>
-
-            <style>
-            .toolbar-inline { display:flex; align-items:center; gap:8px; flex-wrap:nowrap; }
-            #excelDownload { min-width: 140px; }
-            </style>
-
-            <div class="toolbar-inline">
-            <?php    
-       $user_agent = $_SERVER['HTTP_USER_AGENT'] ?? '';
-       // 브라우저 User-Agent 체크 (Chrome, Firefox, Safari, Edge 등)
-       $is_browser = preg_match('/(Chrome|Firefox|Safari|Edge|Opera|MSIE|Trident)/i', $user_agent);
-       
-       if($is_browser){ // 브라우저인 경우만
-    ?>
-                 <button type="button" id="excelDownload" onclick='exportExcel()'    class="ui-btn ui-btn-inline ui-icon-action ui-btn-icon-left">다운로드</button>
-    <?php 
-       }
-    ?>
-            <?
-            $calendar_year="2019";
-            $calendar_morth = "02";
-            $calendar_day = "20";
-            include($mainRoot  ."/calendar_op/calendar_date.php");
-?>
-            </div>
-				 <!--  안내표시 -->
-				<div data-role="popup" id="popupCloseRight" class="ui-content" style="max-width:380px">
-				<a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
-				<p><h3>※ 신 마법공식 ※</h3> <br> 
-				- 시가총액 500억 이상 종목  <br>
-				- 상장 주식수 1500 만개 이상<br>
-				- 배당수익률 0% 이상 종목<br>
-				- PBR 100배 이하 종목<br>
-				- 금용 보험 업종 제외  <br>
-				- 관심종목 제외  <br>
-				- GP/A= 영업이익/자산총계<br>
-      	- 영업이익 = 매출 총이익 -(판매비+ 관리비)<br> 
-				- PBR 낮은 순 GP/A 높은 순 합산 100위 선정 
-				</div>   
+<div role="main" class="ui-content jqm-content ft-content">
 <?php
-// Read all rows into an array so we can render both the mobile list and a hidden table for Excel export
+// Read all rows into an array so we can render the card list and the hidden table for Excel export
 $rows = array();
 while ($row = mysqli_fetch_array($res_roa, MYSQLI_BOTH)) {
 	$rows[] = $row;
 }
-?>          
-<ul data-role="listview" data-filter="true" data-filter-placeholder="종목명으로 검색.." data-inset="true">
- 
-   <li ><table width="100%"  >
- 
-    <tbody>
-<tr> 
-<td width="5%" >N</td>
-<td data-priority="2" width="40%" >종목명</td>
-<td width="20%" >PBR ↓</td>
-<td width="20%" >GP/A ↑</td>
-<td width="15%" >ROE</td>
-</tr>
-		</tbody>
-   </table>	 </li>
-<?php 
+$ft_market = ($market_gubun_type == 1) ? '코스피' : (($market_gubun_type == 2) ? '코스닥' : '전체');
+$ft_is_kospi = ($market_gubun_type == 1);
+$ft_is_kosdaq = ($market_gubun_type == 2);
+?>
+<section class="ft-hero">
+	<div class="ft-hero-top">
+		<div class="ft-kicker"><span class="ft-dot"></span>신 마법공식</div>
+		<a href="#popupCloseRight" data-rel="popup" class="ft-info-btn" aria-label="신 마법공식 안내">i</a>
+	</div>
+	<h1 class="ft-title">신 마법공식 <span class="ft-title-blue">Top 100</span></h1>
+	<p class="ft-desc">PBR 낮은 순 · GP/A 높은 순 합산 100위<span class="ft-desc-market<?php echo $ft_is_kospi ? ' is-kospi' : ($ft_is_kosdaq ? ' is-kosdaq' : ''); ?>"><?php echo $ft_market; ?></span></p>
+	<nav class="ft-seg" aria-label="시장 선택">
+		<a class="ft-seg-item<?php echo (!$ft_is_kospi && !$ft_is_kosdaq) ? ' is-active' : ''; ?>" href="/stock/magicNewList.php">전체</a>
+		<a class="ft-seg-item<?php echo $ft_is_kospi ? ' is-active' : ''; ?>" href="/stock/magicNewList.php?type=1">코스피</a>
+		<a class="ft-seg-item<?php echo $ft_is_kosdaq ? ' is-active' : ''; ?>" href="/stock/magicNewList.php?type=2">코스닥</a>
+	</nav>
+	<div class="ft-toolbar">
+		<?php
+		$user_agent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+		// 브라우저 User-Agent 체크 (Chrome, Firefox, Safari, Edge 등)
+		$is_browser = preg_match('/(Chrome|Firefox|Safari|Edge|Opera|MSIE|Trident)/i', $user_agent);
+		if($is_browser){ // 브라우저인 경우만
+		?>
+		<button type="button" id="excelDownload" onclick="exportExcel()" class="ft-btn ft-btn-blue">
+			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>엑셀 다운로드
+		</button>
+		<?php
+		}
+		$calendar_year="2019";
+		$calendar_morth = "02";
+		$calendar_day = "20";
+		include($mainRoot  ."/calendar_op/calendar_date.php");
+		?>
+	</div>
+</section>
+
+<!--  안내표시 -->
+<div data-role="popup" id="popupCloseRight" class="ui-content ft-popup" style="max-width:380px">
+	<a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
+	<h3 class="ft-popup-title">※ 신 마법공식 ※</h3>
+	<ul class="ft-popup-list">
+		<li>시가총액 500억 이상 종목</li>
+		<li>상장 주식수 1500만 개 이상</li>
+		<li>배당수익률 0% 이상 종목</li>
+		<li>PBR 100배 이하 종목</li>
+		<li>금융 보험 업종 제외</li>
+		<li>관심종목 제외</li>
+		<li>GP/A = 영업이익 / 자산총계</li>
+		<li>영업이익 = 매출총이익 - (판매비 + 관리비)</li>
+		<li>PBR 낮은 순 + GP/A 높은 순 합산 100위 선정</li>
+	</ul>
+</div>
+
+<div class="ft-search">
+	<svg class="ft-search-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+	<input type="search" id="ftSearch" class="ft-search-input" placeholder="종목명으로 검색" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="종목명으로 검색">
+	<button type="button" id="ftSearchClear" class="ft-search-clear" aria-label="검색어 지우기" hidden>×</button>
+</div>
+
+<div class="ft-list" id="ftList">
+<?php
 $rowCount = 1;
 foreach ($rows as $row) {
-if($rowCount == 3){
-	//다음 광고 
-		include($mainRoot  ."/stock/include/AD_320_50.php"); 	
-}
-if($rowCount == 13){
-	//다음 광고
-	include($mainRoot  ."/stock/include/AD_320_100.php"); 
-}
-
-if($rowCount == 33){
-	//다음 광고 
-	//	include($mainRoot  ."/stock/include/AD_320_50_list30.php"); 	
-}
-
- 
+	if($rowCount == 3){
+		//다음 광고
+		include($mainRoot  ."/stock/include/AD_320_50.php");
+	}
+	if($rowCount == 13){
+		//다음 광고
+		include($mainRoot  ."/stock/include/AD_320_100.php");
+	}
+	if($rowCount == 33){
+		//다음 광고
+		//	include($mainRoot  ."/stock/include/AD_320_50_list30.php");
+	}
+	$ft_rank_cls = ($rowCount == 1) ? ' is-r1' : (($rowCount == 2) ? ' is-r2' : (($rowCount == 3) ? ' is-r3' : ''));
 	?>
-    <li><a href="javascript:stockDitalMove('<?echo $row[1]?>' ,'<?echo rawurlencode($row[2])?>')">
-    
-    <table width="100%" >
- 
-
-<tr> 
-<td width="5%" ><b style='color:red'> <?echo $rowCount ?></b> </td>
-<td width="40%" > <?echo $row[2] ?> </td>
-<td width="20%" ><?echo $row[3]?> 배</td>
-<td width="20%" ><?echo sprintf("%2.2f" , $row[4] );	 ?></td>
-<td width="15%" ><?echo $row[5]?>%</td>
-</tr>
-	
-    </table> </a></li> 
-<?php  
-//magic 통계를 위해 insert 한다
-if($is_Insert  && $market_gubun_nm = "전 종목"  && (int)$todayTime  > 11){
-	
-	if($rowCount == 1){
+	<a class="ft-card<?php echo ($rowCount == 1) ? ' is-top1' : ''; ?>" data-name="<?php echo htmlspecialchars($row[2], ENT_QUOTES, 'UTF-8'); ?>" href="javascript:stockDitalMove('<?php echo $row[1]; ?>' ,'<?php echo rawurlencode($row[2]); ?>')">
+		<span class="ft-rank<?php echo $ft_rank_cls; ?>"><?php echo $rowCount; ?></span>
+		<span class="ft-main">
+			<span class="ft-name"><?php echo htmlspecialchars($row[2], ENT_QUOTES, 'UTF-8'); ?></span>
+			<span class="ft-metrics">
+				<span class="ft-metric">PBR<b><?php echo $row[3]; ?>배</b></span>
+				<span class="ft-sep"></span>
+				<span class="ft-metric">GP/A<b><?php echo sprintf("%2.2f", $row[4]); ?></b></span>
+				<span class="ft-sep"></span>
+				<span class="ft-metric">ROE<b><?php echo $row[5]; ?>%</b></span>
+			</span>
+		</span>
+		<svg class="ft-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+	</a>
+<?php
+	//magic 통계를 위해 insert 한다
+	if($is_Insert  && $market_gubun_nm = "전 종목"  && (int)$todayTime  > 11){
+		if($rowCount == 1){
 			$sql_magic = "insert into stock_magic_New_top
 			(
 			key_date,
@@ -269,29 +308,23 @@ if($is_Insert  && $market_gubun_nm = "전 종목"  && (int)$todayTime  > 11){
 			, '$row[2]'
 			, '$row[6]'
 			)";
-		
-	}else if ($rowCount >  1 && $rowCount < 21){
-		
-		$sql_magic = "UPDATE stock_magic_New_top 
-		SET
-		rank" . $rowCount . "_cd =  '$row[1]' ,rank" . $rowCount . "_nm ='$row[2]' ,rank" . $rowCount . "_end_pr = '$row[6]' 
- 		WHERE  key_date  =". $today;
+		}else if ($rowCount >  1 && $rowCount < 21){
+			$sql_magic = "UPDATE stock_magic_New_top 
+			SET
+			rank" . $rowCount . "_cd =  '$row[1]' ,rank" . $rowCount . "_nm ='$row[2]' ,rank" . $rowCount . "_end_pr = '$row[6]' 
+			WHERE  key_date  =". $today;
+		}
+		//echo $sql_magic;
+		$res_magic = mysql_query($sql_magic, $conn);
+		if($res_magic){
+		 // 	성공
+		} 
 	}
-		
-	//echo $sql_magic;
-	$res_magic = mysql_query($sql_magic, $conn);
-	if($res_magic){
-	 // 	성공
-	} 
+	$rowCount++;
 }
-
-$rowCount++;
-}?> 
-
-
-
-</ul>
-
+?>
+	<div class="ft-empty" id="ftEmpty" style="display:none;">검색 결과가 없습니다.</div>
+</div>
 
 <!-- Hidden table used by Excel export (keeps existing JS export working) -->
 <table id="tableData" style="display:none;">
@@ -329,7 +362,11 @@ foreach ($rows as $row) {
 include($mainRoot  ."/stock/include/menu_left.php");?>
  <!-- footer -->
 <?php 
-include($mainRoot  ."/stock/include/footer.php");?>
+ob_start();
+include($mainRoot  ."/stock/include/footer.php");
+$ftFooter = ob_get_clean();
+$ftFooter = str_replace('http://wcs.naver.net/wcslog.js', 'https://wcs.naver.net/wcslog.js', $ftFooter);
+echo $ftFooter;?>
 
 <!-- search panel -->    
 <?php 

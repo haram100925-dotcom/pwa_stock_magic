@@ -1,0 +1,553 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+/* ============================================================
+   마법공식 리스트 화면 · 1안 핀테크 클린 화이트
+   - 이 CSS는 리스트 페이지(magicNewList.php / magicList.php)에서만 로드된다.
+   - main.php 등 다른 화면은 이 파일을 로드하지 않으므로 영향이 없다.
+   - 선택자 대부분을 body.ft-list-page 아래로 스코프해 jQuery Mobile 스타일을 덮어쓴다.
+   - 안드로이드 네이티브 AdMob 배너 보호를 위해 env(safe-area-inset-bottom) 여백은 사용하지 않는다.
+   ============================================================ */
+
+body.ft-list-page {
+  background: #F2F4F6 !important;
+  color: #191F28;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+body.ft-list-page .ui-page,
+body.ft-list-page [data-role="page"] {
+  background: #F2F4F6 !important;
+  padding-bottom: 72px !important; /* 하단 고정 배너(#adBottom)에 마지막 카드가 가리지 않도록 */
+}
+
+/* ── 상단 헤더 (header.php 공용 마크업을 리스트 화면에서만 정돈) ── */
+body.ft-list-page .jqm-header {
+  background: #FFFFFF !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid #EDF0F3 !important;
+  box-shadow: 0 1px 0 rgba(25, 31, 40, .02);
+  padding: 0 !important;
+  margin: 0 !important;
+}
+body.ft-list-page .jqm-header h2 {
+  height: 54px !important;
+  line-height: 54px !important;
+  margin: 0 56px !important;
+  padding: 0 !important;
+}
+body.ft-list-page .jqm-header h2 img {
+  height: 27px !important;
+  width: auto !important;
+  max-height: 27px !important;
+  vertical-align: middle;
+}
+body.ft-list-page .jqm-header .ui-btn {
+  background: #F2F4F6 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: -18px 0 0 !important;
+  top: 50% !important;
+  text-shadow: none !important;
+}
+body.ft-list-page .jqm-header .jqm-navmenu-link { left: 12px !important; }
+body.ft-list-page .jqm-header .jqm-search-link { right: 12px !important; }
+body.ft-list-page .jqm-header .ui-btn:after {
+  background-size: 20px 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+  left: 50% !important;
+  top: 50% !important;
+  margin: -10px 0 0 -10px !important;
+}
+/* UPDATE DAY 문구 → 헤더 아래 작은 화이트 칩 */
+body.ft-list-page .jqm-header p {
+  position: absolute !important;
+  top: 100% !important;
+  left: auto !important;
+  right: 16px !important;
+  margin: 6px 0 0 !important;
+  padding: 4px 10px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E5E8EB !important;
+  border-radius: 999px !important;
+  font-size: 10.5px !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+  color: #8B95A1 !important;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-shadow: none !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .04);
+}
+
+/* ── 본문 컨테이너 ── */
+body.ft-list-page .ft-content {
+  padding: 40px 16px 28px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  text-shadow: none !important;
+  overflow: visible !important;
+}
+body.ft-list-page .ft-content * { -webkit-tap-highlight-color: transparent; }
+
+/* ── 히어로 카드 ── */
+.ft-hero {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 8px 24px rgba(49, 130, 246, .08), 0 2px 6px rgba(0, 0, 0, .03);
+}
+.ft-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ft-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4E5968;
+  letter-spacing: -0.02em;
+}
+.ft-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3182F6;
+  box-shadow: 0 0 0 4px rgba(49, 130, 246, .14);
+  flex-shrink: 0;
+}
+body.ft-list-page a.ft-info-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #F2F4F6 !important;
+  color: #4E5968 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: 30px !important;
+  text-align: center;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+}
+.ft-title {
+  margin: 10px 0 0 !important;
+  padding: 0 !important;
+  font-size: 23px !important;
+  font-weight: 800 !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.035em;
+  color: #191F28 !important;
+  text-shadow: none !important;
+  border: none !important;
+  background: none !important;
+}
+.ft-title-blue { color: #3182F6; }
+.ft-desc {
+  margin: 6px 0 0 !important;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #8B95A1;
+  letter-spacing: -0.01em;
+}
+.ft-desc-market {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #3182F6;
+  background: #E8F3FF;
+  vertical-align: 1px;
+}
+.ft-desc-market.is-kospi { color: #D92D20; background: #FDECEA; }
+.ft-desc-market.is-kosdaq { color: #1B64DA; background: #E8F3FF; }
+
+/* 세그먼트 탭 (전체 / 코스피 / 코스닥) */
+.ft-seg {
+  display: flex;
+  gap: 4px;
+  margin-top: 14px;
+  padding: 4px;
+  background: #F2F4F6;
+  border-radius: 14px;
+}
+body.ft-list-page a.ft-seg-item {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #6B7684 !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  letter-spacing: -0.01em;
+  background: transparent;
+  transition: background-color .15s ease, color .15s ease;
+}
+body.ft-list-page a.ft-seg-item.is-active {
+  background: #FFFFFF !important;
+  color: #3182F6 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
+}
+
+/* 툴바 버튼 (엑셀 다운로드 + 선택일 수익 확인) */
+.ft-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+body.ft-list-page .ft-toolbar .ft-btn,
+body.ft-list-page .ft-toolbar .ui-datepicker-trigger {
+  flex: 1 1 0;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 42px !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border: none !important;
+  border-radius: 12px !important;
+  background: #F2F4F6 !important;
+  color: #4E5968 !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em;
+  text-shadow: none !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  width: auto !important;
+}
+body.ft-list-page .ft-toolbar .ft-btn-blue {
+  background: #E8F3FF !important;
+  color: #1B64DA !important;
+}
+body.ft-list-page .ft-toolbar .ft-btn svg { flex-shrink: 0; }
+/* jQuery Mobile이 만든 달력 버튼 아이콘(:after)은 중앙 정렬에서 빼고 텍스트만 깔끔하게 */
+body.ft-list-page .ft-toolbar .ui-datepicker-trigger:after {
+  content: "" !important;
+  background: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  left: auto !important;
+  top: auto !important;
+}
+body.ft-list-page .ft-toolbar .ui-datepicker-trigger:before {
+  content: "📅";
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* ── 검색 입력 ── */
+.ft-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  margin-top: 14px;
+  padding: 0 12px 0 46px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .02);
+}
+.ft-search-ic {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  margin-top: -9px;
+  color: #8B95A1;
+  pointer-events: none;
+  z-index: 1;
+}
+/* jQuery Mobile이 input[type=search]를 div.ui-input-search로 감싸므로 그 껍데기를 제거 */
+body.ft-list-page .ft-search .ui-input-search {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+body.ft-list-page .ft-search .ui-input-clear {
+  display: none !important;
+}
+/* jQuery Mobile이 .ui-input-search:after로 넣는 자체 검색 아이콘 제거 (우리 ft-search-ic만 사용) */
+body.ft-list-page .ft-search .ui-input-search:after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+body.ft-list-page .ft-search-input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 46px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  color: #191F28 !important;
+  font-family: inherit !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+body.ft-list-page .ft-search-input::placeholder { color: #A2ACB8; font-weight: 500; }
+body.ft-list-page .ft-search-input::-webkit-search-cancel-button { display: none; }
+body.ft-list-page .ft-search-clear {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  margin: 0 0 0 6px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #E5E8EB;
+  color: #6B7684;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 26px !important;
+  text-align: center;
+  cursor: pointer;
+  text-shadow: none !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  box-shadow: none !important;
+}
+body.ft-list-page .ft-search-clear[hidden] { display: none !important; }
+
+/* ── 종목 카드 리스트 ── */
+.ft-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+body.ft-list-page a.ft-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px 13px 12px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .02);
+  color: #191F28 !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  border: none !important;
+  transition: transform .08s ease, background-color .12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+body.ft-list-page a.ft-card:active {
+  transform: scale(.99);
+  background: #FAFBFC !important;
+}
+body.ft-list-page a.ft-card.is-top1 {
+  background: linear-gradient(180deg, #F3F8FF 0%, #FFFFFF 78%);
+  box-shadow: 0 6px 18px rgba(49, 130, 246, .12), inset 0 0 0 1px rgba(49, 130, 246, .16);
+}
+.ft-rank {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #F2F4F6;
+  color: #6B7684;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.ft-rank.is-r1 {
+  background: #3182F6;
+  color: #FFFFFF;
+  box-shadow: 0 3px 8px rgba(49, 130, 246, .32);
+}
+.ft-rank.is-r2 {
+  background: #E9ECEF;
+  color: #4E5968;
+}
+.ft-rank.is-r3 {
+  background: #F3E8DE;
+  color: #A8673A;
+}
+.ft-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+}
+.ft-name {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #191F28;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.ft-list-page a.ft-card.is-top1 .ft-name { font-weight: 800; }
+.ft-metrics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #8B95A1;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.ft-metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  white-space: nowrap;
+}
+.ft-metric b {
+  font-weight: 800;
+  font-size: 12px;
+  color: #333D4B;
+  font-variant-numeric: tabular-nums;
+}
+body.ft-list-page a.ft-card.is-top1 .ft-metric b { color: #1B64DA; }
+.ft-sep {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #C9D0D8;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.ft-chev {
+  flex-shrink: 0;
+  color: #B0B8C1;
+}
+.ft-empty {
+  padding: 34px 16px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #8B95A1;
+  background: #FFFFFF;
+  border-radius: 16px;
+}
+
+/* 리스트 사이 광고 슬롯 (AD_320_50 / AD_320_100 include) */
+.ft-list > div[align="center"] {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 10px 8px 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
+  overflow: hidden;
+}
+.ft-list > div[align="center"] span { font-size: 10px !important; line-height: 1.4; }
+
+/* ── 안내 팝업 ── */
+body.ft-list-page .ft-popup { font-family: inherit; }
+.ft-popup-title {
+  margin: 0 0 12px !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  color: #191F28 !important;
+  letter-spacing: -0.03em;
+  text-shadow: none !important;
+}
+.ft-popup-list {
+  margin: 0 !important;
+  padding: 0 0 0 2px !important;
+  list-style: none !important;
+}
+.ft-popup-list li {
+  position: relative;
+  padding: 5px 0 5px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #4E5968;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+.ft-popup-list li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #3182F6;
+}
+
+/* ── 하단 공용 푸터/광고 영역을 리스트 화면에서만 톤 정리 ── */
+body.ft-list-page .ui-footer {
+  background: #F2F4F6 !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  color: #8B95A1 !important;
+  font-size: 12px !important;
+}
+body.ft-list-page .ui-footer a {
+  color: #6B7684 !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+}
+body.ft-list-page #adBottom {
+  background: #FFFFFF !important;
+  border-top: 1px solid #EDF0F3;
+  padding: 6px 0 !important;
+}
