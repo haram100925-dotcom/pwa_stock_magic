@@ -80,7 +80,6 @@ include("./include/header.php");
 				     <b>3단계:</b> 이전 패턴을 통해 현재 투자종목을 선정 한다<Br> 
       				</div>   
       				                			<p><a   style="background-color: #fdf7fa; " href="/stock/resultStock/samForeignerResult.php" data-ajax="false">외국인5일 순매수</a></p>
-                        <p><a   style="background-color: #fdf7fa; " href="/stock/recommendEps/allocationList.php" data-ajax="false"> 외국인 지분증가 상위 Top 15</a></p>  	       
                          <p><a   style="background-color: #fdf7fa; " href="/stock/recommendEps/roeTopList.php" data-ajax="false">자기자본이익률(ROE)  상위</a></p>   
              
         		</div>

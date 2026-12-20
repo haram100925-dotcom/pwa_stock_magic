@@ -22,7 +22,6 @@
                
                         <!-- 삼성 
                          <li data-filtertext="page transitions animated pages popup navigation flip slide fade pop" ><a   style="background-color: #fdf7fa; " href="/stock/resultStock/samSaveResult.php" data-ajax="false">안정성 , PER ,PBR </a></li>     -->                      
-                           <li data-filtertext="page transitions animated pages popup navigation flip slide fade pop"><a href="/stock/recommendEps/allocationList.php" data-ajax="false">외국인 지분증가 상위 </a></li>  
                          <li data-filtertext="page transitions animated pages popup navigation flip slide fade pop" ><a   style="background-color: #fdf7fa; " href="/stock/resultStock/samForeignerResult.php" data-ajax="false">외국인5일 순매수</a></li>  
                          	<li data-filtertext="page transitions animated pages popup navigation flip slide fade pop"><a href="/stock/recommendEps/roeTopList.php"data-ajax="false">자기자본이익률(ROE) 상위 </a></li>                            
                        <!--      <li data-filtertext="page transitions animated pages popup navigation flip slide fade pop" ><a   style="background-color: #fdf7fa; " href="/stock/resultStock/samdremanResult.php" data-ajax="false">역발상 투자제왕 드레먼</a></li>                          

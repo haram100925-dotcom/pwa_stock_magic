@@ -1,7 +1,8 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 /* ============================================================
    마법공식 리스트 화면 · 1안 핀테크 클린 화이트
-   - 이 CSS는 리스트 페이지(magicNewList.php / magicList.php / winList.php / contrarianList.php)에서만 로드된다.
+   - 이 CSS는 리스트 페이지(magicNewList.php / magicList.php / winList.php / contrarianList.php /
+     resultStock/samForeignerResult.php / recommendEps/roeTopList.php)에서만 로드된다.
    - main.php 등 다른 화면은 이 파일을 로드하지 않으므로 영향이 없다.
    - 선택자 대부분을 body.ft-list-page 아래로 스코프해 jQuery Mobile 스타일을 덮어쓴다.
    - 안드로이드 네이티브 AdMob 배너 보호를 위해 env(safe-area-inset-bottom) 여백은 사용하지 않는다.
@@ -481,6 +482,11 @@ body.ft-list-page a.ft-card.is-top1 .ft-name { font-weight: 800; }
   font-variant-numeric: tabular-nums;
 }
 body.ft-list-page a.ft-card.is-top1 .ft-metric b { color: #1B64DA; }
+/* 수익률 표시(선택일 결과): 상승 빨강 / 하락 파랑 */
+.ft-metric b.ft-up,
+body.ft-list-page a.ft-card.is-top1 .ft-metric b.ft-up { color: #D92D20; }
+.ft-metric b.ft-down,
+body.ft-list-page a.ft-card.is-top1 .ft-metric b.ft-down { color: #1B64DA; }
 .ft-sep {
   width: 2px;
   height: 2px;
