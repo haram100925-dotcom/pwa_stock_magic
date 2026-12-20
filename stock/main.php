@@ -42,8 +42,8 @@ include("./include/header.php");
 							style="color:red">코스피</span> (PBR↓,GP/A↑)</a></p>
 				<p><a href="/stock/magicNewList.php?type=2" data-ajax="false" class="ui-link"><span
 							style="color:blue">코스닥</span> (PBR↓,GP/A↑)</a></p>
-				<p><a href="https://now24.tistory.com/123" target="_blank" rel="noopener" data-ajax="false"
-						class="ui-link"><img src="/school/img/new.png" width="35" height="25"> 📈 신 마법공식 TOP 10 종목분석 11월
+				<p><a href="https://now24.tistory.com/126" target="_blank" rel="noopener" data-ajax="false"
+						class="ui-link"><img src="/school/img/new.png" width="35" height="25"> 📈 신 마법공식 TOP 10 종목분석 12월
 					</a></p>
 				<p><a href="https://now24.tistory.com/110" target="_blank" rel="noopener" data-ajax="false"
 						class="ui-link"><img src="/school/img/new.png" width="35" height="25"> 신 마법공식 추천종목 년도별 수익률
