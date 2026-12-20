@@ -3,19 +3,28 @@ header('Content-Type: text/html;charset=utf-8'); //header()
  
 $market_gubun_type = rawurldecode($_REQUEST['type'] ?? '');
 
+ob_start();
 include("./include/header.php");
+$ftHeader = ob_get_clean();
+// 리스트 페이지에서만: 혼합콘텐츠(http://) 폰트 주소를 https로 바꾸고, 핀테크 리스트 CSS를 head에 넣고, body에 스코프 클래스를 붙인다. (header.php 파일 자체는 수정하지 않음)
+$ftHeader = str_replace('http://fonts.googleapis.com', 'https://fonts.googleapis.com', $ftHeader);
+$ftHeader = str_replace('</head>', '<link rel="stylesheet" href="/stock/css/fintech_list.css?v=20261221b" />' . "\n" . '</head>', $ftHeader);
+$ftHeader = str_replace('<body>', '<body class="ft-list-page">', $ftHeader);
+echo $ftHeader;
 
 if($market_gubun_type ==1 ){
 	$market_gubun_nm = "<b style='color:red'>코스피</B>";
-	$marketQueryPu = 	" and market_gubun = 'STK' ";
+  $marketQueryPu = 	" and market_gubun = 'STK' ";
 }else if($market_gubun_type ==2){
 	$market_gubun_nm = "<b style='color:blue'>코스닥</B>"; 
-	$marketQueryPu = 	" and market_gubun = 'KSQ' ";
+  $marketQueryPu = 	" and market_gubun = 'KSQ' ";
 }else {
 	$market_gubun_nm = "전 종목";
 	$marketQueryPu = 	"  ";
 }
 
+// SELECT 컬럼 순서(0부터): 0 dummy_col, 1 isu_cd, 2 isu_nm, 3 per, 4 PBR, 5 dvd_yld, 6 end_pr
+// (기존 화면은 3번 per를 ROA, 4번 PBR을 ROE로 잘못 표기하고 % 단위를 붙였다 → 실제 컬럼명에 맞게 PER/PBR/배당수익률로 표기)
 $query_roa = " SELECT  1 AS dummy_col,a.isu_cd ,a.isu_nm  ,a.per , a.PBR , a.dvd_yld  ,a.end_pr FROM   stock_valuations  a , stock_daum_roe ofc  WHERE  a.isu_cd = ofc.isu_cd  and a.PER <= 15
 AND (ofc.shares_cnt  * a.end_pr )  >17050000000  AND ofc.shares_cnt > 15000000 AND  a.dvd_yld > 0
 and  a.PER  != -9999999
@@ -62,81 +71,173 @@ function stockDitalMove(isNo , isNm) {
 //결과이동
 function stockResultMove(nowDate) { 
 
-	location.href="<? echo $hostUrl ?>/stock/resultStock/winResult.php?nowDate="+nowDate;
+	location.href="<?php echo $hostUrl ?>/stock/resultStock/winResult.php?nowDate="+nowDate;
 }  
+
+function exportExcel(){
+  // step 1. workbook 생성
+  var wb = XLSX.utils.book_new();
+
+  // step 2. 시트 만들기 
+  var newWorksheet = excelHandler.getWorksheet();
+
+  // step 3. workbook에 새로만든 워크시트에 이름을 주고 붙인다.  
+  XLSX.utils.book_append_sheet(wb, newWorksheet, excelHandler.getSheetName());
+
+  // step 4. 엑셀 파일 만들기 
+  var wbout = XLSX.write(wb, {bookType:'xlsx',  type: 'binary'});
+
+  // step 5. 엑셀 파일 내보내기 
+  saveAs(new Blob([s2ab(wbout)],{type:"application/octet-stream"}), excelHandler.getExcelFileName());
+}
+
+var excelHandler = {
+    getExcelFileName : function(){
+        return 'winData.xlsx';	//파일명
+    },
+    getSheetName : function(){
+        return 'list';	//시트명
+    },
+    getExcelData : function(){
+        return document.getElementById('tableData'); 	//TABLE id
+    },
+    getWorksheet : function(){
+        return XLSX.utils.table_to_sheet(this.getExcelData());
+    }
+}
+
+function s2ab(s) { 
+  var buf = new ArrayBuffer(s.length); //convert s to arrayBuffer
+  var view = new Uint8Array(buf);  //create uint8array as viewer
+  for (var i=0; i<s.length; i++) view[i] = s.charCodeAt(i) & 0xFF; //convert to octet
+  return buf;    
+}
+
+// 종목명 검색 필터 (JQM listview 대신 카드 목록을 직접 필터링)
+document.addEventListener('DOMContentLoaded', function(){
+	var input = document.getElementById('ftSearch');
+	var list = document.getElementById('ftList');
+	if(!input || !list) return;
+	var clearBtn = document.getElementById('ftSearchClear');
+	var empty = document.getElementById('ftEmpty');
+	var cards = Array.prototype.slice.call(list.querySelectorAll('.ft-card'));
+	var ads = [];
+	for(var i=0; i<list.children.length; i++){
+		var ch = list.children[i];
+		if(ch.tagName === 'DIV' && ch.getAttribute('align')) ads.push(ch);
+	}
+	function applyFilter(){
+		var q = (input.value || '').trim().toLowerCase();
+		var shown = 0;
+		for(var j=0; j<cards.length; j++){
+			var nm = (cards[j].getAttribute('data-name') || '').toLowerCase();
+			var hit = !q || nm.indexOf(q) !== -1;
+			cards[j].style.display = hit ? '' : 'none';
+			if(hit) shown++;
+		}
+		for(var k=0; k<ads.length; k++){ ads[k].style.display = q ? 'none' : ''; }
+		if(clearBtn) clearBtn.hidden = !q;
+		if(empty) empty.style.display = (q && shown === 0) ? '' : 'none';
+	}
+	input.addEventListener('input', applyFilter);
+	if(clearBtn) clearBtn.addEventListener('click', function(){ input.value=''; applyFilter(); input.focus(); });
+	applyFilter();
+});
 </script>  
 
 <!-- content -->
-<div role="main" class="ui-content jqm-content">
-                <h3>이기는 투자  <?echo $market_gubun_nm?> Top 100  <a href="#popupCloseRight" data-rel="popup" class="ui-btn ui-corner-all ui-shadow ui-btn-inline">!</a></h3>
-            <?
-    $calendar_year = "2018";
-    $calendar_morth = "02";
-    $calendar_day = "24";
-//	include($mainRoot  ."/calendar_op/calendar_date_fromTo.php");
-?> 
-
-
-            <?
-            $calendar_year="2019";
-            $calendar_morth = "08";
-            $calendar_day = "21";
-          	include($mainRoot  ."/calendar_op/calendar_date.php");
-?>  
-				 <!--  안내표시 -->
-				<div data-role="popup" id="popupCloseRight" class="ui-content" style="max-width:380px">
-				 <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
-				<p><h3>※ 피터 린치 (이기는 투자) ※</h3> <br> 
-				- 주당 순 자산 170억 이상<br> 
-				- 상장 주식수 1500 만개 이상<br>		
-				- 배당수익률 0% 이상 종목<br>						
-				- PER/EPS(주당순이익) 증가율 〈 1<br>
-				- PER/배당수익률 〈 4<br>
-				- EPS 증가율 〈 50%<br> 
-				- 금용 보험 업종 제외  <br>
-				- ROE 높은 순 ROA 높은 순 정렬 100 위 <br>
-				</div>                 
-<ul data-role="listview" data-filter="true" data-filter-placeholder="종목명으로 검색.." data-inset="true">
-
-   <li ><table width="100%"  >
- 
-    <tbody>
-<tr> 
-<td width="5%" >N</td>
-<td data-priority="2" width="40%" >종목명</td>
-<td width="20%" >ROA ↑</td>
-<td width="20%" >ROE ↑</td>
-<td width="15%" >배당수익률</td>
-</tr>
-		</tbody>
-   </table>	 </li>
-<?php 
-$rowCount = 1;
+<div role="main" class="ui-content jqm-content ft-content">
+<?php
+// Read all rows into an array so we can render the card list and the hidden table for Excel export
+$rows = array();
 while ($row = mysqli_fetch_array($res_roa, MYSQLI_BOTH)) {
-if($rowCount == 3){
-	//다음 광고 
-		include($mainRoot  ."/stock/include/AD_320_50.php"); 	
+	$rows[] = $row;
 }
-if($rowCount == 13){
-	//다음 광고
-	include($mainRoot  ."/stock/include/AD_320_100.php"); 
-}
-	?>
-    <li><a href="javascript:stockDitalMove('<?echo $row['isu_cd']?>' ,'<?echo rawurlencode($row[2])?>')">
-    
-    <table width="100%" >
+$ft_market = ($market_gubun_type == 1) ? '코스피' : (($market_gubun_type == 2) ? '코스닥' : '전체');
+$ft_is_kospi = ($market_gubun_type == 1);
+$ft_is_kosdaq = ($market_gubun_type == 2);
+?>
+<section class="ft-hero">
+	<div class="ft-hero-top">
+		<div class="ft-kicker"><span class="ft-dot"></span>피터 린치</div>
+		<a href="#popupCloseRight" data-rel="popup" class="ft-info-btn" aria-label="이기는 투자 안내">i</a>
+	</div>
+	<h1 class="ft-title">이기는 투자 <span class="ft-title-blue">Top 100</span></h1>
+	<p class="ft-desc">ROA 낮은 순 → ROE 높은 순 정렬 100위<span class="ft-desc-market<?php echo $ft_is_kospi ? ' is-kospi' : ($ft_is_kosdaq ? ' is-kosdaq' : ''); ?>"><?php echo $ft_market; ?></span></p>
+	<nav class="ft-seg" aria-label="시장 선택">
+		<a class="ft-seg-item<?php echo (!$ft_is_kospi && !$ft_is_kosdaq) ? ' is-active' : ''; ?>" href="/stock/winList.php">전체</a>
+		<a class="ft-seg-item<?php echo $ft_is_kospi ? ' is-active' : ''; ?>" href="/stock/winList.php?type=1">코스피</a>
+		<a class="ft-seg-item<?php echo $ft_is_kosdaq ? ' is-active' : ''; ?>" href="/stock/winList.php?type=2">코스닥</a>
+	</nav>
+	<div class="ft-toolbar">
+		<?php
+		$user_agent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+		// 브라우저 User-Agent 체크 (Chrome, Firefox, Safari, Edge 등)
+		$is_browser = preg_match('/(Chrome|Firefox|Safari|Edge|Opera|MSIE|Trident)/i', $user_agent);
+		if($is_browser){ // 브라우저인 경우만
+		?>
+		<button type="button" id="excelDownload" onclick="exportExcel()" class="ft-btn ft-btn-blue">
+			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>엑셀 다운로드
+		</button>
+		<?php
+		}
+		$calendar_year="2019";
+		$calendar_morth = "08";
+		$calendar_day = "21";
+		include($mainRoot  ."/calendar_op/calendar_date.php");
+		?>
+	</div>
+</section>
 
-<tr> 
-<td width="5%" ><b style='color:red'> <?echo $rowCount ?></b> </td>
-<td width="40%" > <?echo $row[2] ?> </td>
-<td width="20%" ><?echo $row[3]?> %</td>
-<td width="20%" ><?echo sprintf("%2.2f" , $row[4] );	 ?>%</td>
-<td width="15%" ><?echo $row[5]?>%</td>
-</tr>
-	
-	
-    </table> </a></li> 
- 
+<!--  안내표시 -->
+<div data-role="popup" id="popupCloseRight" class="ui-content ft-popup" style="max-width:380px">
+	<a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
+	<h3 class="ft-popup-title">※ 피터 린치 (이기는 투자) ※</h3>
+	<ul class="ft-popup-list">
+		<li>시가총액 170억 이상 종목</li>
+		<li>상장 주식수 1,500만 주 이상</li>
+		<li>배당수익률 0% 이상 종목</li>
+		<li>PER 15배 이하 종목</li>
+		<li>PER/EPS(주당순이익) 증가율 1 미만</li>
+		<li>PER/배당수익률 4 미만</li>
+		<li>EPS 증가율 50% 미만</li>
+		<li>금융 보험 업종 제외</li>
+		<li>ROA 낮은 순 → ROE 높은 순 정렬 100위</li>
+	</ul>
+</div>
+
+<div class="ft-search">
+	<svg class="ft-search-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+	<input type="search" id="ftSearch" class="ft-search-input" placeholder="종목명으로 검색" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="종목명으로 검색">
+	<button type="button" id="ftSearchClear" class="ft-search-clear" aria-label="검색어 지우기" hidden>×</button>
+</div>
+
+<div class="ft-list" id="ftList">
+<?php
+$rowCount = 1;
+foreach ($rows as $row) {
+	if($rowCount == 3){
+		//다음 광고 
+		include($mainRoot  ."/stock/include/AD_320_50.php"); 	
+	}
+	if($rowCount == 13){
+		//다음 광고
+		include($mainRoot  ."/stock/include/AD_320_100.php"); 
+	}
+	$ft_rank_cls = ($rowCount == 1) ? ' is-r1' : (($rowCount == 2) ? ' is-r2' : (($rowCount == 3) ? ' is-r3' : ''));
+	?>
+	<a class="ft-card<?php echo ($rowCount == 1) ? ' is-top1' : ''; ?>" data-name="<?php echo htmlspecialchars($row[2], ENT_QUOTES, 'UTF-8'); ?>" href="javascript:stockDitalMove('<?php echo $row[1]; ?>' ,'<?php echo rawurlencode($row[2]); ?>')">
+		<span class="ft-rank<?php echo $ft_rank_cls; ?>"><?php echo $rowCount; ?></span>
+		<span class="ft-main">
+			<span class="ft-name"><?php echo htmlspecialchars($row[2], ENT_QUOTES, 'UTF-8'); ?></span>
+			<span class="ft-metrics">
+				<span class="ft-metric">PER<b><?php echo $row[3]; ?>배</b></span>
+				<span class="ft-metric">· PBR<b><?php echo sprintf("%2.2f", $row[4]); ?>배</b></span>
+				<span class="ft-metric">· 배당수익률<b><?php echo $row[5]; ?>%</b></span>
+			</span>
+		</span>
+		<svg class="ft-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+	</a>
 <?php
 //magic 통계를 위해 insert 한다
 if($is_Insert ){
@@ -166,14 +267,42 @@ if($is_Insert ){
 	$res_magic = mysql_query($sql_magic, $conn);
 	if($res_magic){
 	// 	성공
-}
 	}
-$rowCount++;
- }?> 
+}
+	$rowCount++;
+}
+?>
+	<div class="ft-empty" id="ftEmpty" style="display:none;">검색 결과가 없습니다.</div>
+</div>
 
+<!-- Hidden table used by Excel export (keeps existing JS export working) -->
+<table id="tableData" style="display:none;">
+	<thead>
+		<tr>
+			<th>랭킹</th>
+			<th>종목명</th>
+			<th>PER</th>
+			<th>PBR</th>
+			<th>배당수익률</th>
+		</tr>
+	</thead>
+	<tbody>
+<?php
+$rowCount = 1;
+foreach ($rows as $row) {
+	echo "<tr>\n";
+	echo "<td>".$rowCount."</td>\n";
+	echo "<td>".htmlspecialchars($row[2])."</td>\n";
+	echo "<td>".$row[3]."</td>\n";
+	echo "<td>".sprintf("%2.2f", $row[4])."</td>\n";
+	echo "<td>".$row[5]."</td>\n";
+	echo "</tr>\n";
+	$rowCount++;
+}
+?>
+	</tbody>
+</table>
 
-
-</ul>
 </div>       
 
    
@@ -182,7 +311,11 @@ $rowCount++;
 include("./include/menu_left.php");?>
  <!-- footer -->
 <?php 
-include("./include/footer.php");?>
+ob_start();
+include("./include/footer.php");
+$ftFooter = ob_get_clean();
+$ftFooter = str_replace('http://wcs.naver.net/wcslog.js', 'https://wcs.naver.net/wcslog.js', $ftFooter);
+echo $ftFooter;?>
 
 <!-- search panel -->   
 <?php 
@@ -191,4 +324,3 @@ include("./include/menu_search.php");?>
 </div> 
 </body>
 </html>
-

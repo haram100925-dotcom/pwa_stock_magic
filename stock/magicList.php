@@ -8,7 +8,7 @@ include("/hosting/windmoter/html/stock/include/header.php");
 $ftHeader = ob_get_clean();
 // 리스트 페이지에서만: 혼합콘텐츠(http://) 폰트 주소를 https로 바꾸고, 핀테크 리스트 CSS를 head에 넣고, body에 스코프 클래스를 붙인다. (header.php 파일 자체는 수정하지 않음)
 $ftHeader = str_replace('http://fonts.googleapis.com', 'https://fonts.googleapis.com', $ftHeader);
-$ftHeader = str_replace('</head>', '<link rel="stylesheet" href="/stock/css/fintech_list.css?v=20261221" />' . "\n" . '</head>', $ftHeader);
+$ftHeader = str_replace('</head>', '<link rel="stylesheet" href="/stock/css/fintech_list.css?v=20261221b" />' . "\n" . '</head>', $ftHeader);
 $ftHeader = str_replace('<body>', '<body class="ft-list-page">', $ftHeader);
 echo $ftHeader;
 if($market_gubun_type ==1 ){

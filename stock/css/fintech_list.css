@@ -1,7 +1,7 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 /* ============================================================
    마법공식 리스트 화면 · 1안 핀테크 클린 화이트
-   - 이 CSS는 리스트 페이지(magicNewList.php / magicList.php)에서만 로드된다.
+   - 이 CSS는 리스트 페이지(magicNewList.php / magicList.php / winList.php / contrarianList.php)에서만 로드된다.
    - main.php 등 다른 화면은 이 파일을 로드하지 않으므로 영향이 없다.
    - 선택자 대부분을 body.ft-list-page 아래로 스코프해 jQuery Mobile 스타일을 덮어쓴다.
    - 안드로이드 네이티브 AdMob 배너 보호를 위해 env(safe-area-inset-bottom) 여백은 사용하지 않는다.
@@ -31,17 +31,34 @@ body.ft-list-page .jqm-header {
   padding: 0 !important;
   margin: 0 !important;
 }
+/* 로고(h2)는 헤더 높이(54px) 안에서 세로·가로 정확히 중앙 정렬한다.
+   이전에는 h2의 line-height(54px) 안에서 inline-block <a>의 baseline 정렬 때문에
+   로고 이미지가 위쪽(top:0)에 붙어 보였다. flex 중앙 정렬로 고정한다. */
 body.ft-list-page .jqm-header h2 {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   height: 54px !important;
-  line-height: 54px !important;
+  line-height: 1 !important;
   margin: 0 56px !important;
   padding: 0 !important;
 }
+body.ft-list-page .jqm-header h2 a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 54px !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
 body.ft-list-page .jqm-header h2 img {
+  display: block !important;
   height: 27px !important;
   width: auto !important;
   max-height: 27px !important;
-  vertical-align: middle;
+  margin: 0 !important;
+  vertical-align: middle !important;
 }
 body.ft-list-page .jqm-header .ui-btn {
   background: #F2F4F6 !important;
