@@ -437,7 +437,7 @@ $adHtml = ob_get_clean();
 			var revSev = revPass ? null : ((revPrev > 0 && rev / revPrev >= 0.9) ? 'warn' : 'bad');
 			var revHtml;
 			if (revPass) {
-				if (revIsHigh) revHtml = '<span>매출액 4개년 최고 <b>' + moneyFull(rev) + '</b> <em>(' + esc(revYear) + ')</em></span>';
+				if (revIsHigh) revHtml = '<span>매출액 ' + (nums(S.revenue).length >= 2 ? nums(S.revenue).length + '개년 최고' : '최근 매출') + ' <b>' + moneyFull(rev) + '</b> <em>(' + esc(revYear) + ')</em></span>';
 				else revHtml = '<span>매출액 성장 <b>' + signed(revYoY !== null ? revYoY : 0, 1) + '%</b> <em>(YoY · ' + moneyFull(rev) + ')</em></span>';
 			} else {
 				revHtml = '<span>매출액 감소 <b>' + moneyFull(rev) + '</b> <em>(전년 대비 ' + signed(revYoY !== null ? revYoY : 0, 1) + '%)</em></span>';
