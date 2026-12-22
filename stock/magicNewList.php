@@ -268,10 +268,6 @@ foreach ($rows as $row) {
 		//다음 광고
 		include($mainRoot  ."/stock/include/AD_320_50.php");
 	}
-	if($rowCount == 13){
-		//다음 광고
-		include($mainRoot  ."/stock/include/AD_320_100.php");
-	}
 	if($rowCount == 33){
 		//다음 광고
 		//	include($mainRoot  ."/stock/include/AD_320_50_list30.php");

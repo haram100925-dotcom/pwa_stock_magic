@@ -1,6 +1,4 @@
-      <!-- <div>      <BR>     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2281115817010682"
-     crossorigin="anonymous"></script>
- 
+<div class="ad-320-50" style="clear:both; margin:12px 0; text-align:center;">
 <ins class="adsbygoogle"
      style="display:block"
      data-ad-client="ca-pub-2281115817010682"
@@ -9,6 +7,5 @@
      data-full-width-responsive="true"></ins>
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
-</script> <BR>   </div> -->
-
- 
+</script>
+</div>

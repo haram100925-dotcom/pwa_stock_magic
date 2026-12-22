@@ -45,13 +45,11 @@ $updateViewDay =date( "Y-m-d", strtotime( $updateDay ) );
         <script src="https://demos.jquerymobile.com/1.4.5/_assets/js/index.js"></script>
         <script src="https://demos.jquerymobile.com/1.4.5/js/jquery.mobile-1.4.5.min.js"></script>         
         <script type="text/javascript" src="//t1.daumcdn.net/adfit/static/ad.min.js"></script>  
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2281115817010682"
+     crossorigin="anonymous"></script>
 </head>
 <body>
 <div data-role="page" class="jqm-demos" data-quicklinks="true">
-<script> 
-//광고  hash 에서 삭제
-  $( ".jqm-demos.ui-page.ui-page-theme-a.ui-page-footer-fixed" ).find( "ins" ).remove() ;
-</script>
     <div data-role="header" class="jqm-header"  style="background-color:#f9f7f8 "><!-- 1_336x75.png , 2_322x75.png-->
     
                 <h2><a href="https://cronya.pe.kr/stock/recommendEps/main.php" title="stock magic" data-ajax="false"><img src="/img/2_322x75.png" alt="stock"></a></h2>

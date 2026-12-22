@@ -77,25 +77,12 @@ $updateViewDay =date( "Y-m-d", strtotime( $updateDay ) );
         <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.14.3/xlsx.full.min.js"></script>
         <!--FileSaver savaAs 이용 -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/1.3.8/FileSaver.min.js"></script>
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2281115817010682"
+     crossorigin="anonymous"></script>
 <script type="text/javascript" src="//t1.daumcdn.net/kas/static/ba.min.js" async></script>
-<script>
-  (adsbygoogle = window.adsbygoogle || []).push({
-    google_ad_client: "ca-pub-2281115817010682",
-    enable_page_level_ads: true
-  }); 
-  /*
-$( document ).on( "pagecreate", ".jqm-demos ui-page ui-page-theme-a ui-page-footer-fixed", function( event ) {  
-$( this).find( ".daum_ddn_area" ).remove();
-});*/
-</script>
 </head>
 <body>
 <div data-role="page" class="jqm-demos" data-quicklinks="true">
-<script> 
-//광고  hash 에서 삭제
- $( ".jqm-demos.ui-page.ui-page-theme-a.ui-page-footer-fixed" ).find( "ins" ).remove() ;
-</script>
     <div data-role="header" class="jqm-header"><!-- 1_336x75.png , 2_322x75.png-->
     
                 <h2><a href="<? echo $hostUrl ?>/stock/main.php" title="stock magic" data-ajax="false"><img src="/img/1_336x75.png" alt="stock"></a></h2>

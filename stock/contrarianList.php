@@ -216,10 +216,6 @@ foreach ($rows as $row) {
 		//다음 광고 
 		include($mainRoot  ."/stock/include/AD_320_50.php"); 	
 	}
-	if($rowCount == 13){
-		//다음 광고
-		include($mainRoot  ."/stock/include/AD_320_100.php"); 
-	}
 	$ft_rank_cls = ($rowCount == 1) ? ' is-r1' : (($rowCount == 2) ? ' is-r2' : (($rowCount == 3) ? ' is-r3' : ''));
 	?>
 	<a class="ft-card<?php echo ($rowCount == 1) ? ' is-top1' : ''; ?>" data-name="<?php echo htmlspecialchars($row[2], ENT_QUOTES, 'UTF-8'); ?>" href="javascript:stockDitalMove('<?php echo $row[1]; ?>' ,'<?php echo rawurlencode($row[2]); ?>')">
