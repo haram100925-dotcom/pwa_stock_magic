@@ -404,6 +404,8 @@
   padding: 11px 16px;
   background: #ffffff;
   border-top: 1px solid #edf0f3;
+  /* 이메일 라틴 문자가 Pretendard 동적 서브셋에서 벌어져 보여 시스템 폰트로 렌더링 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', Arial, sans-serif;
   font-size: 11.5px;
   font-weight: 500;
   color: #94a3b8;
