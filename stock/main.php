@@ -17,7 +17,7 @@ echo $ftHeader;
 	<section class="hero">
 		<h1 class="hero-title"><em>신마법공식</em> · 가치투자 퀀트</h1>
 		<p class="hero-sub">PBR·GP/A·PER·ROA로 찾는 저평가 우량주 — 4대 공식 한눈에</p>
-		<a class="search-pill" href="/stock/include/stockTotalList.php" data-ajax="false">
+		<a class="search-pill" href="#stockSearchPanel" data-rel="panel" data-ajax="false" onclick="stockDateTotal(); return false;">
 			<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
 			<span>종목명 · 종목코드 검색</span>
 		</a>
