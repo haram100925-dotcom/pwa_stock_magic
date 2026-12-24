@@ -9,7 +9,7 @@ $ftHeader = ob_get_clean();
 $ftHeader = str_replace('http://fonts.googleapis.com', 'https://fonts.googleapis.com', $ftHeader);
 $ftHeader = str_replace('http://https://cronya.pe.kr', 'https://cronya.pe.kr', $ftHeader);
 $ftHeader = str_replace('content="https://cronya.pe.kr/img/2_322x75.png>', 'content="https://cronya.pe.kr/img/2_322x75.png">', $ftHeader);
-$ftHeader = str_replace('</head>', '<link rel="stylesheet" href="/stock/css/fintech_list.css?v=20261221c" />' . "\n" . '</head>', $ftHeader);
+$ftHeader = str_replace('</head>', '<link rel="stylesheet" href="/stock/css/fintech_list.css?v=20261225a" />' . "\n" . '</head>', $ftHeader);
 $ftHeader = str_replace('<body>', '<body class="ft-list-page">', $ftHeader);
 echo $ftHeader;
 

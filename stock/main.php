@@ -6,7 +6,7 @@ include("./include/header.php");
 $ftHeader = ob_get_clean();
 // 메인에서만: 혼합콘텐츠(http://) 폰트 주소를 https로 바꾸고, 핀테크 메인 CSS를 head에 넣고, body에 스코프 클래스를 붙인다. (header.php 파일 자체는 수정하지 않음)
 $ftHeader = str_replace('http://fonts.googleapis.com', 'https://fonts.googleapis.com', $ftHeader);
-$ftHeader = str_replace('</head>', '<link rel="stylesheet" href="/stock/css/fintech_main.css?v=20261225a" />' . "\n" . '</head>', $ftHeader);
+$ftHeader = str_replace('</head>', '<link rel="stylesheet" href="/stock/css/fintech_main.css?v=20261225b" />' . "\n" . '</head>', $ftHeader);
 $ftHeader = str_replace('<body>', '<body class="ft-main-page">', $ftHeader);
 echo $ftHeader;
 ?>

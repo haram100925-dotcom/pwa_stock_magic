@@ -13,7 +13,7 @@ ob_start();
 include("/hosting/windmoter/html/stock/include/header.php");
 $ftHeader = ob_get_clean();
 $ftHeader = str_replace('http://fonts.googleapis.com', 'https://fonts.googleapis.com', $ftHeader);
-$ftHeader = str_replace('</head>', '<link rel="stylesheet" href="/stock/css/fintech_detail.css?v=20261221d" />' . "\n" . '</head>', $ftHeader);
+$ftHeader = str_replace('</head>', '<link rel="stylesheet" href="/stock/css/fintech_detail.css?v=20261225a" />' . "\n" . '</head>', $ftHeader);
 $ftHeader = str_replace('<body>', '<body class="ft-detail-page">', $ftHeader);
 echo $ftHeader;
 

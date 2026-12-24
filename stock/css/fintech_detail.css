@@ -336,7 +336,7 @@ body.ft-detail-page .ui-footer a {
   text-shadow: none !important;
 }
 body.ft-detail-page #adBottom {
-  background: #FFFFFF !important;
-  border-top: 1px solid #EDF0F3;
-  padding: 6px 0 !important;
+  background: rgba(255, 255, 255, .97) !important;
+  border-top: 1px solid #E5E8EC !important;
+  padding: 4px 8px !important;
 }
