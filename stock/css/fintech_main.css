@@ -628,15 +628,148 @@ body.ft-main-page .ft-popup p {
 body.ft-main-page .ft-popup p:last-child { margin-bottom: 0 !important; }
 body.ft-main-page .ft-popup p b { color: #191F28; font-weight: 800; }
 
-/* ── 데스크톱에서는 모바일 폭으로 가운데 정렬 ── */
-@media (min-width: 520px) {
+/* ── 큰 휴대폰·소형 태블릿(520~767px): 기존처럼 430px 모바일 카드 폭으로 가운데 정렬 ── */
+@media (min-width: 520px) and (max-width: 767px) {
   body.ft-main-page { background: #E9EDF2 !important; }
   body.ft-main-page [data-role="page"] {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
     max-width: 430px;
-    margin: 0 auto;
+    margin: 0 auto !important;
     box-shadow: 0 0 24px rgba(16, 24, 40, .06);
   }
 }
+
+/* ── 태블릿·PC(>= 768px): 페이지 전체를 넓게 잡고 본문은 2열 그리드 ── */
+@media (min-width: 768px) {
+  body.ft-main-page { background: #E9EDF2 !important; }
+  /* jQuery Mobile은 .ui-page를 position:absolute; left:0으로 두므로 상대 배치로 풀어야 가운데 정렬된다. */
+  body.ft-main-page .ui-page,
+  body.ft-main-page [data-role="page"] {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    max-width: 1080px;
+    min-height: 100vh;
+    margin: 0 auto !important;
+    background: #F2F4F6 !important;
+    box-shadow: 0 0 40px rgba(16, 24, 40, .08);
+  }
+
+  body.ft-main-page .jqm-header h2 { margin: 0 64px !important; }
+
+  body.ft-main-page .ft-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    align-items: stretch;
+    padding: 40px 28px 10px !important;
+  }
+  body.ft-main-page .ft-content > .hero,
+  body.ft-main-page .ft-content > .sec-head,
+  body.ft-main-page .ft-content > .ad-320-50,
+  body.ft-main-page .ft-content > #stock-pick { grid-column: 1 / -1; }
+
+  /* 히어로: 제목 왼쪽 · 검색 알약 오른쪽 */
+  body.ft-main-page .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    column-gap: 24px;
+    align-items: center;
+    padding: 0 4px 14px;
+  }
+  body.ft-main-page .hero-title { font-size: 27px; letter-spacing: -0.04em; }
+  body.ft-main-page .hero-sub { margin-top: 5px; font-size: 13.5px; }
+  body.ft-main-page a.search-pill { grid-column: 2; grid-row: 1 / span 2; height: 48px; margin-top: 0; font-size: 14px !important; }
+
+  body.ft-main-page .sec-head { padding: 12px 4px 10px; }
+  body.ft-main-page .sec-title { font-size: 15px; }
+  body.ft-main-page .sec-note { font-size: 11.5px; }
+
+  /* 4대 공식 카드: 2×2. 같은 줄끼리 높이를 맞춘다. */
+  body.ft-main-page .card { margin-bottom: 14px; }
+  body.ft-main-page .ttl { font-size: 17px; }
+  body.ft-main-page .sub { font-size: 12px; }
+
+  /* 광고 배너: 가운데 정렬 + 넉넉한 최대 폭 (광고 코드·배치는 그대로) */
+  body.ft-main-page .ad-320-50 {
+    justify-self: center;
+    width: 100%;
+    max-width: 728px;
+    margin: 4px 0 14px !important;
+    padding: 12px 10px 8px;
+  }
+
+  /* 종목발굴 버튼 */
+  body.ft-main-page .pick-grid { gap: 12px; margin-top: 13px; }
+  body.ft-main-page a.pick { padding: 14px 16px; }
+  body.ft-main-page .pick-nm { font-size: 14px; }
+  body.ft-main-page .pick-ds { font-size: 11px; }
+
+  /* 시장현황(왼쪽) · 앱 슬라이더(오른쪽)는 한 줄에 나란히 */
+  body.ft-main-page #promo-apps { display: flex; flex-direction: column; }
+  body.ft-main-page #promo-apps > .promo { flex: 1 1 auto; display: flex; flex-direction: column; }
+  body.ft-main-page #promo-apps .p-ctrl { margin-top: auto; padding-top: 10px; }
+
+  /* 하단 고정 배너(#adBottom) */
+  body.ft-main-page #adBottom { padding: 10px 16px 12px !important; }
+  body.ft-main-page #adBottom > a { max-width: 420px; height: 42px !important; line-height: 42px !important; font-size: 13.5px !important; }
+}
+
+@media (min-width: 1024px) {
+  body.ft-main-page .ft-content { padding: 44px 36px 12px !important; column-gap: 20px; }
+  body.ft-main-page .hero-title { font-size: 30px; }
+  body.ft-main-page .hero-sub { font-size: 14px; }
+  body.ft-main-page .card { padding: 18px; border-radius: 18px; }
+  body.ft-main-page .ttl { font-size: 18px; }
+  body.ft-main-page .sub { font-size: 12.5px; }
+  body.ft-main-page .p-headline { font-size: 16px; }
+  body.ft-main-page .p-subline { font-size: 12px; }
+  body.ft-main-page .p-feat .nm { font-size: 11.5px; }
+  body.ft-main-page .p-feat .ds { font-size: 10px; }
+  body.ft-main-page a.p-cta { height: 40px; font-size: 13px !important; }
+}
+
+/* jQuery Mobile 데모 CSS(jqm-demos.css)는 960px 이상에서 좌측 메뉴를 항상 펼친 사이드바로
+   바꾸고 헤더 메뉴 버튼을 숨긴다. 메인은 가운데 정렬 레이아웃이므로, 960px 이상에서도
+   메뉴는 헤더 버튼으로 여는 오버레이 패널로 유지한다. */
+@media (min-width: 60em) {
+  body.ft-main-page .jqm-demos .jqm-navmenu-link { display: block !important; }
+  body.ft-main-page .jqm-demos .jqm-navmenu-panel {
+    visibility: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    float: none;
+    width: 280px;
+    max-width: 88vw;
+    height: auto;
+    background: #FFFFFF !important;
+    box-shadow: 8px 0 28px rgba(15, 23, 42, .16) !important;
+    transform: translateX(-100%) !important;
+    transition: transform .3s ease !important;
+    z-index: 1003;
+  }
+  body.ft-main-page .jqm-demos .jqm-navmenu-panel.ui-panel-open {
+    visibility: visible;
+    transform: translateX(0) !important;
+  }
+  body.ft-main-page .jqm-demos .jqm-navmenu-panel .ui-panel-inner {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 12px;
+    padding-bottom: 16px;
+    height: 100%;
+    overflow-y: auto;
+  }
+}
+
 @media (max-width: 350px) {
   body.ft-main-page a.gold b,
   body.ft-main-page a.gold .t { font-size: 10.5px; }
