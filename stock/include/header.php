@@ -2,6 +2,9 @@
 include("/hosting/windmoter/html/stock/include/common.php");
 include($mainRoot  ."/stock/include/accsesDB.php");
 
+// $hostUrl("https://cronya.pe.kr/")의 끝 슬래시를 떼어 "//img" 같은 이중 슬래시가 생기지 않게 한다.
+$baseUrl = rtrim($hostUrl, '/');
+
 
 
 $query = "select  key_date  from stock_Insert_history order by  key_date  desc limit 1";
@@ -27,30 +30,35 @@ $updateViewDay =date( "Y-m-d", strtotime( $updateDay ) );
         <meta name="description" content="신 마법공식 계산기, 백테스트 결과, PBR·GP/A 기반 순위, 코스피·코스닥 상위 100, 가치투자 전략을 한 눈에 확인하세요. 크로냐에서 검증된 데이터로 종목을 탐색하세요.">
         <meta name="robots" content="index,follow">
         <meta property="og:type" content="website">
+		<meta property="og:site_name" content="크로냐 | 신 마법공식">
 		<meta property="og:title" content="신 마법공식 계산기 및 백테스트 결과 | 크로냐">
 		<meta property="og:description" content="신 마법공식 상위 100, PBR↓·GP/A↑ 기반 순위와 백테스트 결과를 확인하세요. 코스피·코스닥 가치투자 전략 제공.">
-		<meta property="og:image" content="<? echo $hostUrl ?>/img/1_336x75.png">
-		<meta property="og:url" content="<? echo $hostUrl ?>/stock/main.php">
+		<meta property="og:image" content="<? echo $baseUrl ?>/stock/pwa-512x512.png">
+		<meta property="og:image:type" content="image/png">
+		<meta property="og:image:width" content="512">
+		<meta property="og:image:height" content="512">
+		<meta property="og:image:alt" content="신 마법공식 - 계산기·백테스트·종목 순위">
+		<meta property="og:url" content="<? echo $baseUrl ?>/stock/main.php">
         <meta property="og:locale" content="ko_KR">
         
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="신 마법공식 계산기 및 백테스트 결과 | 크로냐">
         <meta name="twitter:description" content="PBR·GP/A 기반 신 마법공식 상위 100과 백테스트 결과를 제공합니다.">
-        <meta name="twitter:image" content="<? echo $hostUrl ?>/img/1_336x75.png">
+        <meta name="twitter:image" content="<? echo $baseUrl ?>/stock/pwa-512x512.png">
         
         <meta name="author" content="크로냐 (Cronya)">
         <meta name="theme-color" content="#ffffff">
-        <link rel="canonical" href="<? echo $hostUrl ?>/stock/main.php">
+        <link rel="canonical" href="<? echo $baseUrl ?>/stock/main.php">
         
         <script type="application/ld+json">
         {
           "@context": "https://schema.org",
           "@type": "WebSite",
           "name": "크로냐 | 신 마법공식",
-          "url": "<? echo $hostUrl ?>/stock/main.php",
+          "url": "<? echo $baseUrl ?>/stock/main.php",
           "potentialAction": {
             "@type": "SearchAction",
-            "target": "<? echo $hostUrl ?>/stock/include/stockTotalList.php?q={search_term}",
+            "target": "<? echo $baseUrl ?>/stock/include/stockTotalList.php?q={search_term}",
             "query-input": "required name=search_term"
           }
         }
@@ -60,8 +68,36 @@ $updateViewDay =date( "Y-m-d", strtotime( $updateDay ) );
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "크로냐 (Cronya)",
-          "url": "<? echo $hostUrl ?>",
-          "logo": "<? echo $hostUrl ?>/img/ic_launcher.png"
+          "url": "<? echo $baseUrl ?>",
+          "logo": "<? echo $baseUrl ?>/stock/pwa-512x512.png"
+        }
+        </script>
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "신 마법공식 - 마법공식 계산기·백테스트·종목 순위",
+          "url": "<? echo $baseUrl ?>/stock/main.php",
+          "image": "<? echo $baseUrl ?>/stock/pwa-512x512.png",
+          "description": "신 마법공식 계산기, 백테스트 결과, PBR·GP/A 기반 순위, 코스피·코스닥 상위 100, 가치투자 전략을 한 눈에 확인하세요. 크로냐에서 검증된 데이터로 종목을 탐색하세요.",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Android, Web",
+          "inLanguage": "ko",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "KRW"
+          },
+          "sameAs": [
+            "https://play.google.com/store/apps/details?id=web.stock.com.stock"
+          ],
+          "downloadUrl": "https://play.google.com/store/apps/details?id=web.stock.com.stock",
+          "featureList": [
+            "신 마법공식 TOP 100(PBR↓·GP/A↑) 종목 순위",
+            "벤저민 그레이엄·피터 린치 등 가치투자 전략별 종목 발굴",
+            "마법공식 계산기와 백테스트 결과",
+            "코스피·코스닥 종목별 재무지표 상세 분석"
+          ]
         }
         </script>
         
