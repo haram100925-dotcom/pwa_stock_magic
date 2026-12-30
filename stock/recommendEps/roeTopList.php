@@ -1,14 +1,15 @@
 <?php
 header('Content-Type: text/html;charset=utf-8'); //header() 
 $market_gubun_type = rawurldecode($_REQUEST['type'] ?? '');
+// 페이지별 SEO 메타(include 전에 설정 → header.php에서 사용)
+$pageTitle = '자기자본이익률(ROE) 상위 Top 15 | 종목 발굴 | 크로냐';
+$pageDescription = '자기자본이익률(ROE)이 높은 상위 15개 종목을 최신 기준일 데이터로 확인하세요.';
 
 ob_start();
 include("./include/header.php");
 $ftHeader = ob_get_clean();
 // 리스트 페이지에서만: 혼합콘텐츠(http://) 주소를 https로 바꾸고, 핀테크 리스트 CSS를 head에 넣고, body에 스코프 클래스를 붙인다. (header.php 파일 자체는 수정하지 않음)
 $ftHeader = str_replace('http://fonts.googleapis.com', 'https://fonts.googleapis.com', $ftHeader);
-$ftHeader = str_replace('http://https://cronya.pe.kr', 'https://cronya.pe.kr', $ftHeader);
-$ftHeader = str_replace('content="https://cronya.pe.kr/img/2_322x75.png>', 'content="https://cronya.pe.kr/img/2_322x75.png">', $ftHeader);
 $ftHeader = str_replace('</head>', '<link rel="stylesheet" href="/stock/css/fintech_list.css?v=20261225a" />' . "\n" . '</head>', $ftHeader);
 $ftHeader = str_replace('<body>', '<body class="ft-list-page">', $ftHeader);
 echo $ftHeader;

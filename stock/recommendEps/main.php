@@ -1,5 +1,8 @@
 <?php
 header('Content-Type: text/html;charset=utf-8'); //header() 
+// 페이지별 SEO 메타(include 전에 설정 → header.php에서 사용)
+$pageTitle = '종목 발굴 | 신마법공식·가치투자 전략 종목 찾기 | 크로냐';
+$pageDescription = '신마법공식 Top 100, 그레이엄 가치투자 등 전략별 종목 발굴 목록을 한곳에서 확인하고 종목별 상세 분석으로 이어집니다.';
 //DB접속
 
 

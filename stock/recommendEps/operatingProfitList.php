@@ -2,6 +2,9 @@
 header('Content-Type: text/html;charset=utf-8'); //header() 
  
 $market_gubun_type = rawurldecode($_REQUEST['type'] ?? '');
+// 페이지별 SEO 메타(include 전에 설정 → header.php에서 사용)
+$pageTitle = '영업이익률 상위 Top 15 | 종목 발굴 | 크로냐';
+$pageDescription = '영업이익률이 높은 상위 15개 종목을 최신 기준일 데이터로 확인하세요.';
 
 include("./include/header.php");
  

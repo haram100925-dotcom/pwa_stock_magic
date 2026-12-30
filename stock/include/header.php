@@ -5,6 +5,23 @@ include($mainRoot  ."/stock/include/accsesDB.php");
 // $hostUrl("https://cronya.pe.kr/")의 끝 슬래시를 떼어 "//img" 같은 이중 슬래시가 생기지 않게 한다.
 $baseUrl = rtrim($hostUrl, '/');
 
+// ── 페이지별 SEO 메타 override ──────────────────────────────────────
+// 각 페이지는 header.php include 전에 $pageTitle / $pageDescription /
+// $canonicalPath(또는 $canonicalUrl) / $ogTitle / $ogDescription / $ogUrl 을 설정할 수 있다.
+// 설정하지 않으면 기존 메인 페이지 기본값을 그대로 쓴다.
+$pageTitle = (isset($pageTitle) && $pageTitle !== '') ? $pageTitle : '신 마법공식 계산기 및 백테스트 결과 | 크로냐';
+$pageDescription = (isset($pageDescription) && $pageDescription !== '') ? $pageDescription : '신 마법공식 계산기, 백테스트 결과, PBR·GP/A 기반 순위, 코스피·코스닥 상위 100, 가치투자 전략을 한 눈에 확인하세요. 크로냐에서 검증된 데이터로 종목을 탐색하세요.';
+if (isset($canonicalUrl) && $canonicalUrl !== '') {
+	// 절대 URL 직접 지정
+} elseif (isset($canonicalPath) && $canonicalPath !== '') {
+	$canonicalUrl = $baseUrl . $canonicalPath;
+} else {
+	$canonicalUrl = $baseUrl . '/stock/main.php';
+}
+$ogUrl = (isset($ogUrl) && $ogUrl !== '') ? $ogUrl : $canonicalUrl;
+$ogTitle = (isset($ogTitle) && $ogTitle !== '') ? $ogTitle : $pageTitle;
+$ogDescription = (isset($ogDescription) && $ogDescription !== '') ? $ogDescription : $pageDescription;
+
 
 
 $query = "select  key_date  from stock_Insert_history order by  key_date  desc limit 1";
@@ -25,30 +42,30 @@ $updateViewDay =date( "Y-m-d", strtotime( $updateDay ) );
          <meta http-equiv="content-type" content="text/html; charset=UTF-8" /> 
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="naver-site-verification" content="5b2aef2d1ca41fd28a5b624046cbb2d2cf4b8c03"/>
-        <title>신 마법공식 계산기 및 백테스트 결과 | 크로냐</title>
+        <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></title>
         
-        <meta name="description" content="신 마법공식 계산기, 백테스트 결과, PBR·GP/A 기반 순위, 코스피·코스닥 상위 100, 가치투자 전략을 한 눈에 확인하세요. 크로냐에서 검증된 데이터로 종목을 탐색하세요.">
+        <meta name="description" content="<?php echo htmlspecialchars($pageDescription, ENT_QUOTES, 'UTF-8'); ?>">
         <meta name="robots" content="index,follow">
         <meta property="og:type" content="website">
 		<meta property="og:site_name" content="크로냐 | 신 마법공식">
-		<meta property="og:title" content="신 마법공식 계산기 및 백테스트 결과 | 크로냐">
-		<meta property="og:description" content="신 마법공식 상위 100, PBR↓·GP/A↑ 기반 순위와 백테스트 결과를 확인하세요. 코스피·코스닥 가치투자 전략 제공.">
+		<meta property="og:title" content="<?php echo htmlspecialchars($ogTitle, ENT_QUOTES, 'UTF-8'); ?>">
+		<meta property="og:description" content="<?php echo htmlspecialchars($ogDescription, ENT_QUOTES, 'UTF-8'); ?>">
 		<meta property="og:image" content="<? echo $baseUrl ?>/stock/pwa-512x512.png">
 		<meta property="og:image:type" content="image/png">
 		<meta property="og:image:width" content="512">
 		<meta property="og:image:height" content="512">
 		<meta property="og:image:alt" content="신 마법공식 - 계산기·백테스트·종목 순위">
-		<meta property="og:url" content="<? echo $baseUrl ?>/stock/main.php">
+		<meta property="og:url" content="<?php echo htmlspecialchars($ogUrl, ENT_QUOTES, 'UTF-8'); ?>">
         <meta property="og:locale" content="ko_KR">
         
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="신 마법공식 계산기 및 백테스트 결과 | 크로냐">
+        <meta name="twitter:title" content="<?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?>">
         <meta name="twitter:description" content="PBR·GP/A 기반 신 마법공식 상위 100과 백테스트 결과를 제공합니다.">
         <meta name="twitter:image" content="<? echo $baseUrl ?>/stock/pwa-512x512.png">
         
         <meta name="author" content="크로냐 (Cronya)">
         <meta name="theme-color" content="#ffffff">
-        <link rel="canonical" href="<? echo $baseUrl ?>/stock/main.php">
+        <link rel="canonical" href="<?php echo htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8'); ?>">
         
         <script type="application/ld+json">
         {

@@ -3,6 +3,25 @@ $siteType = $_REQUEST['siteType'] ?? '';
 $isNo = $_REQUEST['isNo'] ?? '';
 $market_gubun_type = rawurldecode($_REQUEST['type'] ?? '');
 
+/* ── 상세 페이지 전용 SEO 메타(공용 header.php 기본값을 override) ──
+   파라미터 없는 기본 진입은 stockDetail.php 자체,
+   종목 파라미터(isNo)가 있으면 해당 종목 URL·제목을 canonical/og:url/og:title로 쓴다. */
+$detailCode = preg_replace('/[^0-9A-Za-z]/', '', (string)$isNo);
+$detailNameParam = trim(rawurldecode((string)($_REQUEST['isNm'] ?? '')));
+if ($detailCode !== '') {
+	$canonicalPath = '/stock/stockDetail.php?isNo=' . rawurlencode($detailCode);
+	if ($detailNameParam !== '') {
+		$canonicalPath .= '&isNm=' . rawurlencode($detailNameParam);
+	}
+	$detailLabel = ($detailNameParam !== '' ? $detailNameParam . '(' . $detailCode . ')' : $detailCode);
+	$pageTitle = $detailLabel . ' 주가·재무·투자 신호등 | 크로냐';
+	$pageDescription = $detailLabel . '의 PER·PBR·ROE 등 재무지표와 신 마법공식 투자 신호등을 한눈에 확인하세요.';
+} else {
+	$canonicalPath = '/stock/stockDetail.php';
+	$pageTitle = '종목 상세 분석 | 신 마법공식 | 크로냐';
+	$pageDescription = '종목별 재무지표와 신 마법공식 투자 신호등을 확인하는 종목 상세 분석 페이지입니다.';
+}
+
 /* ── header.php (공용 헤더) 출력 버퍼링 ──────────────────────────────
    header.php 파일 자체는 수정하지 않고, 상세 화면에서만
    - https 폰트(혼합콘텐츠 제거)

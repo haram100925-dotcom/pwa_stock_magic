@@ -19,6 +19,20 @@ if($res){
 }
 $updateViewDay =date( "Y-m-d", strtotime( $updateDay ) );
 
+// ── 페이지별 SEO 메타 ───────────────────────────────────────────────
+// canonical / og:url 은 현재 페이지 자신의 경로를 기본값으로 하고,
+// 각 페이지가 $pageTitle / $pageDescription / $canonicalUrl 을 설정하면 그 값을 우선한다.
+$reBase = isset($hostUrl) ? rtrim($hostUrl, '/') : '';
+if ($reBase === '') { $reBase = 'https://cronya.pe.kr'; }
+
+$reSelfPath = parse_url($_SERVER['SCRIPT_NAME'] ?? '', PHP_URL_PATH);
+if (!is_string($reSelfPath) || preg_match('#^/stock/[A-Za-z0-9_\-/]+\.php$#', $reSelfPath) !== 1) {
+	$reSelfPath = '/stock/recommendEps/main.php';
+}
+$reCanonical = (isset($canonicalUrl) && $canonicalUrl !== '') ? $canonicalUrl : $reBase . $reSelfPath;
+$reTitle = (isset($pageTitle) && $pageTitle !== '') ? $pageTitle : '종목 발굴';
+$reDescription = (isset($pageDescription) && $pageDescription !== '') ? $pageDescription : '신마법공식·가치투자 전략별 종목 발굴 목록을 무료로 확인하세요.';
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -27,15 +41,14 @@ $updateViewDay =date( "Y-m-d", strtotime( $updateDay ) );
          <meta http-equiv="content-type" content="text/html; charset=UTF-8" /> 
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="naver-site-verification" content="5b2aef2d1ca41fd28a5b624046cbb2d2cf4b8c03"/>
-        <title>종목 발굴</title>
-        <meta name="description" content="종목발굴무료">
+        <title><?php echo htmlspecialchars($reTitle, ENT_QUOTES, 'UTF-8'); ?></title>
+        <meta name="description" content="<?php echo htmlspecialchars($reDescription, ENT_QUOTES, 'UTF-8'); ?>">
         <meta name="robots" content="index,follow">
-         <link rel="canonical" href="http://https://cronya.pe.kr/stock/recommendEps/main.php">
-        <meta property="og:title" content="종목발굴무료">
-		<meta property="og:description" content="마법공식,가치투자,이기는투자,종목발굴,주식,외국인지분상위,영업이익율,자기자본이익률,PER,ROA,ROE">
-		<meta property="og:image" content="https://cronya.pe.kr/img/2_322x75.png>
-		<meta property="og:url" content="https://cronya.pe.kr/">
-        <link rel="canonical" href="https://cronya.pe.kr/stock/main.php">
+        <meta property="og:title" content="<?php echo htmlspecialchars($reTitle, ENT_QUOTES, 'UTF-8'); ?>">
+		<meta property="og:description" content="<?php echo htmlspecialchars($reDescription, ENT_QUOTES, 'UTF-8'); ?>">
+		<meta property="og:image" content="<?php echo htmlspecialchars($reBase, ENT_QUOTES, 'UTF-8'); ?>/img/2_322x75.png">
+		<meta property="og:url" content="<?php echo htmlspecialchars($reCanonical, ENT_QUOTES, 'UTF-8'); ?>">
+        <link rel="canonical" href="<?php echo htmlspecialchars($reCanonical, ENT_QUOTES, 'UTF-8'); ?>">
         
         <link rel="stylesheet" href="https://demos.jquerymobile.com/1.4.5/css/themes/default/jquery.mobile-1.4.5.min.css">
         <link rel="stylesheet" href="https://cronya.pe.kr/css/jqm-demos1_4_5.css">

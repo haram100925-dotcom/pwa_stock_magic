@@ -2,6 +2,9 @@
 header('Content-Type: text/html;charset=utf-8'); //header() 
  
 $market_gubun_type = rawurldecode($_REQUEST['type'] ?? '');
+// 페이지별 SEO 메타(include 전에 설정 → header.php에서 사용)
+$pageTitle = '외국인 지분증가 상위 Top 15 | 종목 발굴 | 크로냐';
+$pageDescription = '외국인 보유 지분율이 최근 늘어난 상위 15개 종목을 최신 기준일 데이터로 확인하세요.';
  
 include("/hosting/windmoter/html/stock/recommendEps/include/header.php");
 //roa높은순 per낮은순 
