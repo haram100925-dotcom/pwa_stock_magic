@@ -213,6 +213,7 @@ if($is_Insert){
     //--------------------------------------
     //6. ROA/ROE/GPA 및 재무지표 업데이트 (stock_daum_roe 테이블에서)
     //--------------------------------------
+    // PBR 일원화: 분기 재무제표의 pbr(tb.pbr)로 덮어쓰지 않고, KRX 일별 PBR과 같은 기준인 '당일 종가(end_pr) / BPS'로 계산한다.
     $sql = "UPDATE stock_valuations ta, (
                 SELECT isu_cd, roa, roe, gpa, finance_cnt, eps, per, bps, pbr, stk_dvd, dvd_yld
                 FROM stock_daum_roe
@@ -225,7 +226,7 @@ if($is_Insert){
                 ta.prv_eps = tb.eps,
                 ta.per = tb.per,
                 ta.bps = tb.bps,
-                ta.pbr = tb.pbr,
+                ta.pbr = CASE WHEN tb.bps > 0 AND ta.end_pr > 0 THEN ROUND(ta.end_pr / tb.bps, 2) ELSE 0 END,
                 ta.stk_dvd = tb.stk_dvd,
                 ta.dvd_yld = tb.dvd_yld
             WHERE

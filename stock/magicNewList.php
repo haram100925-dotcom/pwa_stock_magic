@@ -50,7 +50,7 @@ SELECT SUM(gpaCnt ) AS gpaCnt ,isu_cd ,isu_nm  ,pbr , gpa , roe ,end_pr  FROM  (
 		  stock_daum_roe sdr  WHERE  a.isu_cd = sdr.isu_cd
  
 		AND (sdr.shares_cnt  * a.end_pr )  >57050000000  and sdr.finance_cnt < 6 AND sdr.shares_cnt > 15000000 AND  a.dvd_yld > 0  AND   a.pbr < 100  AND
-		magic_no ='Y' AND iisu_code ='-' AND a.pbr !=100000 AND a.pbr > 0  AND a.gpa >0   ".$marketQueryPu." 	 and a.finance_cnt < 5  ORDER BY   a.pbr ASC  
+		magic_no ='Y' AND iisu_code ='-' AND a.pbr !=100000 AND a.pbr > 0  AND a.end_pr > 0 AND a.gpa >0   ".$marketQueryPu." 	 and a.finance_cnt < 5  ORDER BY   a.pbr ASC  
 		) sub,(SELECT @rownum:=0) TMP  
 				UNION ALL  
 		SELECT   @rownum3 := @rownum3 + 1 AS gpaCnt ,sub.* FROM
@@ -59,7 +59,7 @@ SELECT SUM(gpaCnt ) AS gpaCnt ,isu_cd ,isu_nm  ,pbr , gpa , roe ,end_pr  FROM  (
 		  stock_daum_roe sdr  WHERE  a.isu_cd = sdr.isu_cd
  
 		AND (sdr.shares_cnt  * a.end_pr )  >57050000000  and sdr.finance_cnt < 6  AND sdr.shares_cnt > 15000000 AND  a.dvd_yld > 0  AND   a.pbr < 100  AND
-		magic_no ='Y' AND iisu_code ='-' AND a.pbr !=100000 AND a.pbr > 0  AND a.gpa >0 ".$marketQueryPu."   and a.finance_cnt < 5  ORDER BY   a.gpa DESC  
+		magic_no ='Y' AND iisu_code ='-' AND a.pbr !=100000 AND a.pbr > 0  AND a.end_pr > 0 AND a.gpa >0 ".$marketQueryPu."   and a.finance_cnt < 5  ORDER BY   a.gpa DESC  
 		) sub,(SELECT @rownum3:=0) TMP 
 	)  m  GROUP BY isu_cd, isu_nm, pbr, gpa, roe, end_pr ORDER BY gpaCnt ASC LIMIT 100  ";
 
@@ -201,6 +201,8 @@ $rows = array();
 while ($row = mysqli_fetch_array($res_roa, MYSQLI_BOTH)) {
 	$rows[] = $row;
 }
+// 20종목이 채워지지 않으면(데이터 적재 중 부분 조회 등) 일별 저장을 하지 않는다. (빈 순위가 0원으로 저장되는 것 방지)
+$canSaveTop = ($is_Insert && $market_gubun_nm == "전 종목" && (int)$todayTime > 11 && count($rows) >= 20);
 $ft_market = ($market_gubun_type == 1) ? '코스피' : (($market_gubun_type == 2) ? '코스닥' : '전체');
 $ft_is_kospi = ($market_gubun_type == 1);
 $ft_is_kosdaq = ($market_gubun_type == 2);
@@ -290,7 +292,7 @@ foreach ($rows as $row) {
 	</a>
 <?php
 	//magic 통계를 위해 insert 한다
-	if($is_Insert  && $market_gubun_nm = "전 종목"  && (int)$todayTime  > 11){
+	if($canSaveTop){
 		if($rowCount == 1){
 			$sql_magic = "insert into stock_magic_New_top
 			(

@@ -1,11 +1,30 @@
 <?php
 header('Content-Type: text/html;charset=utf-8'); //header() 
  
-$nowDate = $_REQUEST['nowDate'];
+// nowDate 파라미터가 없거나 YYYYMMDD 형식이 아니면 PHP Warning·SQL 오류 대신 가장 최근 저장일을 사용한다.
+$nowDate = isset($_REQUEST['nowDate']) ? trim((string)$_REQUEST['nowDate']) : '';
+if(!preg_match('/^\d{8}$/', $nowDate) || !checkdate((int)substr($nowDate,4,2), (int)substr($nowDate,6,2), (int)substr($nowDate,0,4))){
+	$nowDate = '';
+}
  
 
 include("/hosting/windmoter/html/stock/include/header.php");
  
+if($nowDate === ''){
+	$queryLast = "SELECT MAX(key_date) AS last_date FROM stock_magic_New_top";
+	$resLast = mysql_query($queryLast, $conn);
+	if($resLast){
+		$rowLast = mysqli_fetch_assoc($resLast);
+		if($rowLast && !empty($rowLast['last_date'])){
+			$nowDate = $rowLast['last_date'];
+		}
+	}
+}
+if($nowDate === ''){
+	echo '<script>alert("저장된 신 마법공식 데이터가 없습니다.");history.back();</script>';
+	echo '저장된 신 마법공식 데이터가 없습니다.';
+	exit;
+}
 //roa높은순 per낮은순 
 
 	$query_roa = "select  		a.key_date				
@@ -29,7 +48,7 @@ include("/hosting/windmoter/html/stock/include/header.php");
 	,a.rank18_cd, a.rank18_nm,	a.rank18_end_pr	   ,(SELECT b.end_pr  FROM stock_valuations b WHERE  b.isu_cd = a.rank18_cd ) as rank18_now_per	
 	,a.rank19_cd, a.rank19_nm,	a.rank19_end_pr	   ,(SELECT b.end_pr  FROM stock_valuations b WHERE  b.isu_cd = a.rank19_cd ) as rank19_now_per
 	,a.rank20_cd, a.rank20_nm,	a.rank20_end_pr	   ,(SELECT b.end_pr  FROM stock_valuations b WHERE  b.isu_cd = a.rank20_cd ) as rank20_now_per		
-	 from stock_magic_New_top a   where a.key_date=  ".$nowDate." 
+	 from stock_magic_New_top a   where a.key_date = '".$nowDate."' 
 	order by  a.key_date  desc limit 1";
   $res_roa = mysql_query($query_roa, $conn);
 
@@ -37,7 +56,7 @@ include("/hosting/windmoter/html/stock/include/header.php");
  
 <script> 
 <?php
-$rowcount=mysqli_num_rows ($res_roa);
+$rowcount = $res_roa ? mysqli_num_rows($res_roa) : 0;
 if($rowcount  <1){
 ?>
 alert( "<?php echo $nowDate?> 일 데이터가 없습니다.");
@@ -58,7 +77,7 @@ function stockDitalMove(isNo , isNm) {
 
 <!-- content -->
 <div role="main" class="ui-content jqm-content">
-                <h3><?php echo $_REQUEST['nowDate']?> <b style='color:red'>신</B>마법공식 결과<a href="#popupCloseRight" data-rel="popup" class="ui-btn ui-corner-all ui-shadow ui-btn-inline">!</a></h3>
+                <h3><?php echo htmlspecialchars($nowDate, ENT_QUOTES, 'UTF-8')?> <b style='color:red'>신</B>마법공식 결과<a href="#popupCloseRight" data-rel="popup" class="ui-btn ui-corner-all ui-shadow ui-btn-inline">!</a></h3>
              
 				 <!--  안내표시 -->
 				<div data-role="popup" id="popupCloseRight" class="ui-content" style="max-width:380px">
@@ -87,7 +106,7 @@ $rowCount = 1;
 
 for($i=1;$i<21;$i++){   
 	$super = 0;
-	if($row["rank".$i."_now_per"] > 0 ){
+	if($row["rank".$i."_now_per"] > 0 && $row["rank".$i."_end_pr"] > 0 ){
 		$super = (($row["rank".$i."_now_per"] /$row["rank".$i."_end_pr"] )-1) * 100;
 	}
 	$superColor = "red";
